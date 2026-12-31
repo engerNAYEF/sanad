@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- قفل الخصوصية: المتصفح يمنع أي تحميل أو إرسال إلى خارج الصفحة -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src https://sanad-ai.sanad-help.workers.dev; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src https://api.open-meteo.com https://sanad-ai.sanad-help.workers.dev; base-uri 'none'; form-action 'none'" />
   <title>سند | SANAD | مساحة سرّية للدعم النفسي الأولي</title>
   <style>
 /* خطوط مضمّنة محلياً (رخصة SIL OFL 1.1 — انظر src/fonts) */
@@ -333,15 +333,6 @@
         position: fixed; top: 8px; inset-inline-start: 8px; z-index: 120;
         width: auto; height: auto; clip: auto; padding: 10px 16px; border-radius: 10px;
         background: var(--t-main); color: var(--t-main-ink); font-weight: 700; text-decoration: none;
-      }
-      .offline-bar {
-        background: var(--t-warn-soft);
-        border-bottom: 1px solid var(--t-warn);
-        color: var(--t-warn);
-        padding: 10px 16px;
-        text-align: center;
-        font-size: var(--fs-micro);
-        font-weight: 600;
       }
       .container {
         width: 100%;
@@ -1070,7 +1061,7 @@
     /* لا تنفرد بطاقة رقم في صف وحدها */
     .alert-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
     @media screen and (min-width: 900px) { .emergency-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
-    .welcome-help { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .welcome-help { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .welcome-help > span { grid-column: 1 / -1; text-align: center; }
     .welcome-help a { justify-content: center; padding: 0 2px !important; }
     /* ألوان هادئة تميّز الحالات والخطوات */
@@ -1083,6 +1074,139 @@
     html[data-theme="dark"] .mood-btn:nth-child(5) { --tone: #8CC2F5; }
     .journey-card:nth-child(1) { border-top-color: #2F7384; } .journey-card:nth-child(2) { border-top-color: #5B55B5; } .journey-card:nth-child(3) { border-top-color: #217A55; }
     @media screen and (max-width: 560px) { .mood-grid > .mood-btn:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+    /* إصلاحات: رمز القائمة لا ينفصل عن نصه، وسهم الأسئلة لا ينضغط، وعناوين متوازنة */
+    .bullet-item { flex-wrap: nowrap; align-items: flex-start; }
+    .bullet-item > svg { flex: none; margin-top: .42em; }
+    .bullet-item > span { min-width: 0; }
+    .faq-btn > svg { flex: none; width: 18px; height: 18px; }
+    h1, h2, h3, .hero-title { text-wrap: balance; }
+    p, li, .faq-body { text-wrap: pretty; }
+    @media screen and (max-width: 768px) { .two-col { display: flex; flex-direction: column; gap: 12px; } }
+    /* دائرة التنفس في الواجهة */
+    .hero-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .breath-ring { position: relative; isolation: isolate; width: 210px; height: 210px; display: grid; place-items: center; }
+    .breath-ring::before, .breath-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1; background: radial-gradient(circle, rgba(77,144,160,.24), rgba(77,144,160,.06) 68%, transparent 70%); border: 1px solid rgba(47,115,132,.28); transform: scale(.86); transition: transform 1s ease; }
+    .breath-ring::after { inset: 18px; }
+    .breath-ring[data-phase="in"]::before, .breath-ring[data-phase="in"]::after,
+    .breath-ring[data-phase="hold"]::before, .breath-ring[data-phase="hold"]::after { transform: scale(1.08); }
+    .breath-ring[data-phase="in"]::before, .breath-ring[data-phase="in"]::after { transition-duration: 4s; }
+    .breath-ring[data-phase="out"]::before, .breath-ring[data-phase="out"]::after { transform: scale(.78); transition-duration: 6s; }
+    .breath-phase { min-height: 1.6em; margin: 0; font-weight: 800; color: var(--t-main-text, var(--t-main)); }
+    .breath-btn { min-height: 44px; }
+    @media (prefers-reduced-motion: reduce) { .breath-ring::before, .breath-ring::after { transition: none !important; transform: none !important; } }
+    @media print { .breath-btn, .breath-phase { display: none !important; } }
+    @media screen and (max-width: 760px) { .breath-ring { width: 156px; height: 156px; } .breath-ring .hero-logo-stage { scale: .74; } .hero-art { gap: 8px; padding-block: 14px; } .breath-phase:empty { display: none; } }
+    /* بطاقة أبها الآن */
+    .wx-band { padding-block: 22px 6px; }
+    .wx-card { display: grid; gap: 14px 28px; padding: 22px; border-radius: 26px; color: #fff; text-align: center; background: linear-gradient(135deg, #1D5C6B, #123C4A); box-shadow: 0 22px 44px -28px rgba(10,40,52,.8); }
+    .wx-card:has([data-sky="sun"]) { background: linear-gradient(135deg, #155F86, #1D6F7A 55%, #8A5A14); }
+    .wx-card:has([data-sky="night"]) { background: linear-gradient(135deg, #111C3A, #1B2F55 60%, #2E2A5E); }
+    .wx-card:has([data-sky="rain"]), .wx-card:has([data-sky="storm"]) { background: linear-gradient(135deg, #233B52, #2B4A63 60%, #35566B); }
+    .wx-card:has([data-sky="cloud"]), .wx-card:has([data-sky="fog"]) { background: linear-gradient(135deg, #3A5563, #2E4A57); }
+    .wx-card h2, .wx-card p, .wx-card a, .wx-card li, .wx-card bdi, .wx-card span { color: #fff; }
+    .wx-time h2 { font-size: var(--fs-meta); margin: 0; }
+    .wx-clock { display: block; font-size: clamp(34px, 1.6rem + 3vw, 54px); font-weight: 800; line-height: 1.3; }
+    .wx-time p { margin: 0; font-size: var(--fs-meta); }
+    .wx-body { display: flex; flex-direction: column; gap: 12px; min-height: 170px; justify-content: center; }
+    .wx-now { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .wx-ico { display: inline-flex; }
+    .wx-temp { font-size: 52px; font-weight: 800; line-height: 1.1; }
+    .wx-cond { font-weight: 700; }
+    .wx-chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .wx-chips li { display: flex; flex-direction: column; padding: 8px 4px; border-radius: 14px; background: rgba(255,255,255,.14); font-size: var(--fs-micro); }
+    .wx-chips bdi { font-size: 16px; font-weight: 800; }
+    .wx-tip, .wx-note { margin: 0; font-weight: 700; font-size: var(--fs-meta); }
+    .wx-src { margin: 0; font-size: 11px; grid-column: 1 / -1; }
+    @media screen and (min-width: 900px) { .wx-card { grid-template-columns: 1fr 1.7fr; align-items: center; padding: 26px 34px; } .wx-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media print { .wx-band { display: none !important; } }
+    /* شاشة انقطاع الإنترنت */
+    .offline-gate { width: min(420px, calc(100% - 32px)); padding: 26px 20px; border: 0; border-radius: 24px; background: var(--t-card); color: var(--t-ink); text-align: center; font-weight: 700; }
+    .offline-gate::backdrop { background: rgba(8,26,33,.92); }
+    .offline-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+    .offline-nums a { display: flex; justify-content: center; align-items: center; min-height: 52px; border-radius: 14px; background: var(--t-main); color: var(--t-main-ink); font-size: 20px; text-decoration: none; }
+
+    /* الرئيسية المبسطة */
+    .start { padding-block: 24px 8px; text-align: center; }
+    .start-title { font-size: var(--fs-h2); color: var(--t-ink); line-height: 1.5; }
+    .start-sub { color: var(--t-muted); margin-top: 4px; }
+    .start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px auto 0; max-width: 720px; }
+    .start-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 10px; background: var(--t-card); border: 1.5px solid var(--t-card-border); border-radius: 22px; color: var(--t-ink); font: inherit; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+    .start-card:hover, .start-card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(18, 49, 59, .16); }
+    .start-card strong { font-size: var(--fs-h3, 1.1rem); }
+    .start-card small { color: var(--t-muted); font-size: var(--fs-micro); line-height: 1.6; }
+    .start-art { position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--t-soft); color: var(--t-main); }
+    .start-art::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--t-accent); opacity: .45; animation: start-breathe 7s ease-in-out infinite; }
+    @keyframes start-breathe { 0%, 100% { transform: scale(.9); opacity: .2; } 45% { transform: scale(1.08); opacity: .65; } }
+    .start-urgent { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 18px; color: var(--t-alert); font-weight: 700; }
+    .start-urgent a { padding: 8px 18px; border-radius: 999px; border: 1.5px solid currentColor; color: inherit; text-decoration: none; }
+    .fold { margin-top: 12px; }
+    .fold > summary { cursor: pointer; text-align: center; font-weight: 700; color: var(--t-ink); padding: 16px; border: 1.5px solid var(--t-line); border-radius: 16px; background: var(--t-card); }
+    .fold > summary::after { content: " +"; }
+    .fold[open] > summary::after { content: " −"; }
+    .fold[open] > summary { margin-bottom: 12px; }
+
+    /* برنامج ١٤ يوماً */
+    .pg-lead { margin: 8px auto 0; max-width: 46ch; line-height: 1.9; }
+    .pg-small { margin-top: 10px; font-size: var(--fs-micro); color: var(--t-muted); line-height: 1.8; }
+    .pg-q { margin-top: 20px; font-weight: 700; color: var(--t-ink); line-height: 1.8; }
+    .pg-yesno { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+    .pg-yesno .btn { min-width: 110px; min-height: 52px; justify-content: center; }
+    .pg-bar { height: 10px; margin: 8px auto 0; max-width: 420px; border-radius: 99px; background: var(--t-soft); overflow: hidden; }
+    .pg-bar span { display: block; height: 100%; background: var(--t-main); transition: width .5s ease; }
+    .pg-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 420px; margin: 14px auto 0; }
+    .pg-day { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 50%; border: 1.5px solid var(--t-line-strong); background: var(--t-card); color: var(--t-ink); font: inherit; font-weight: 700; cursor: pointer; }
+    .pg-day.done { background: var(--t-main); border-color: var(--t-main); color: var(--t-main-ink); }
+    .pg-day.current { outline: 3px solid var(--t-accent); outline-offset: 2px; }
+    .pg-day:disabled { opacity: .45; cursor: default; }
+    .pg-card { display: flex; flex-direction: column; align-items: center; margin-top: 18px; padding: 18px 12px; border-radius: 20px; background: var(--t-sand); border: 1px solid var(--t-sand-line); }
+    .pg-title { margin-top: 2px; font-size: 1.25rem; color: var(--t-ink); }
+    .pg-anim { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 16px; }
+    .pg-stage { position: relative; display: grid; place-items: center; width: 200px; height: 200px; }
+    .pg-circle { position: absolute; inset: 0; border-radius: 50%; background: var(--t-soft); border: 3px solid var(--t-main); transform: scale(.62); transition: transform .4s ease-in-out; }
+    .pg-circle-in { position: relative; display: flex; flex-direction: column; align-items: center; color: var(--t-ink); }
+    .pg-circle-text { font-weight: 700; }
+    .pg-circle-sec { font-size: 1.6rem; font-weight: 700; min-height: 1.6em; }
+    .pg-tap { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 180px; height: 180px; border-radius: 50%; border: 3px solid var(--t-main); background: var(--t-soft); color: var(--t-ink); font: inherit; cursor: pointer; }
+    .pg-tap:active { transform: scale(.95); }
+    .pg-big { font-size: 3rem; font-weight: 700; line-height: 1.2; }
+    .pg-sky { width: 100%; min-width: 220px; height: 120px; display: grid; place-items: center; overflow: hidden; color: var(--t-main); }
+    .pg-cloud.go { animation: pg-drift 6s ease-in forwards; }
+    @keyframes pg-drift { to { transform: translateX(160px); opacity: 0; } }
+    .pg-habit { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-weight: 600; line-height: 1.8; }
+    .pg-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 420px; margin: 10px auto 0; }
+    .pg-level { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; min-width: 0; border: 1.5px solid transparent; border-radius: 14px; background: none; color: var(--t-ink); font: inherit; font-size: var(--fs-micro); cursor: pointer; }
+    .pg-level i { width: 30px; height: 30px; border-radius: 50%; background: #5A9E7C; }
+    .pg-level[data-level="1"] i { background: #8DAF67; }
+    .pg-level[data-level="2"] i { background: #CDB04E; }
+    .pg-level[data-level="3"] i { background: #D48743; }
+    .pg-level[data-level="4"] i { background: #BE5248; }
+    .pg-level.on { border-color: var(--t-main); background: var(--t-soft); }
+    .pg-help { margin-top: 14px; padding: 14px; }
+    .pg-calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px auto 0; max-width: 420px; }
+    .pg-call { display: flex; flex-direction: column; align-items: center; padding: 10px 6px; border-radius: 14px; border: 1.5px solid var(--t-alert); color: var(--t-alert); text-decoration: none; }
+    .pg-call bdi { font-size: 1.3rem; font-weight: 700; }
+    .pg-call span { font-size: var(--fs-micro); color: var(--t-ink); }
+    .pg-save { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px 0 8px; font-size: var(--fs-micro); }
+    .pg-save input { width: 20px; height: 20px; }
+    @media (prefers-reduced-motion: reduce) { .start-art::before, .pg-cloud.go { animation: none; } .pg-circle { transition: none !important; } }
+
+    /* المساعد */
+    .bubble-bot.typing { display: inline-flex; gap: 5px; align-items: center; min-height: 36px; }
+    .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--t-main); animation: typing 1.1s ease-in-out infinite; }
+    .typing i:nth-child(2) { animation-delay: .18s; }
+    .typing i:nth-child(3) { animation-delay: .36s; }
+    @keyframes typing { 0%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+    .chat-starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
+    .chat-starter { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 14px; border: 1.5px solid var(--t-chip-border); background: var(--t-elev); color: var(--t-ink); font: inherit; font-size: var(--fs-micro); font-weight: 700; cursor: pointer; }
+    .chat-starter svg { color: var(--t-main-text); }
+    #assistant-drawer .chat-log { min-height: 60px; }
+    @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .7; } }
+
+    /* أقسام التهدئة كبلاطات */
+    .tabs-row.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 560px; margin-inline: auto; }
+    .tabs-row.tiles .tab-btn { flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 64px; padding: 8px 4px; white-space: normal; line-height: 1.4; }
+    .tabs-row.tiles .tab-btn:first-child { grid-column: 1 / -1; flex-direction: row; min-height: 52px; }
+    .header-controls { flex-wrap: wrap; justify-content: center; max-width: 100%; }
 
   </style>
 <link rel="manifest" href="manifest.webmanifest" />
@@ -1122,7 +1246,8 @@
             <span class="header-brand-desc" id="header-brand-desc">مساحة سرّية للدعم النفسي الأولي</span>
           </button>
           <div class="header-controls">
-            <div class="clock" title="توقيت أبها (24 ساعة)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><bdi class="tabular" dir="ltr" data-clock>--:--:--</bdi></div>
+            <div class="clock" title="توقيت أبها"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><bdi class="tabular" dir="rtl" data-clock>--:--:--</bdi></div>
+            <button type="button" class="theme-btn" id="font-toggle" aria-label="أ+ تكبير الخط" aria-pressed="false"><span aria-hidden="true" style="font-weight:800;">أ+</span></button>
             <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="تفعيل الوضع الليلي">
               <span class="theme-btn-ico" id="theme-toggle-ico"></span>
               <span id="theme-toggle-lbl">ليلي</span>
@@ -1150,8 +1275,6 @@
       </nav>
     </header>
     <!-- [نهاية قسم رئيسي: رأس الصفحة وشريط التنقل السريع] -->
-
-    <div id="offline-bar" class="offline-bar hidden" role="status" aria-live="polite"></div>
 
     <!-- [بداية قسم رئيسي: المحتوى الرئيسي] -->
     <main id="main-content" class="site-main" tabindex="-1">
@@ -1188,13 +1311,13 @@
       "use strict";
 
       /* (1) الإعدادات ومفاتيح المالك [تنبيه للمالك - موضع تعديل] */
-      var APP_CONFIG = {"appName":"sanad","projectNameAr":"سند | SANAD","projectNameEn":"SANAD | سند","version":"3.4.0","aiEndpoint":"https://sanad-ai.sanad-help.workers.dev","buildDate":"2026-12-25","timezone":"Asia/Riyadh","schemaVersion":2,"directoryTotal":2500,"directoryPageSize":24,"searchDebounceMs":180,"interactiveHotspotMapsApplicable":false};
+      var APP_CONFIG = {"appName":"sanad","projectNameAr":"سند | SANAD","projectNameEn":"SANAD | سند","version":"3.6.0","aiEndpoint":"https://sanad-ai.sanad-help.workers.dev","buildDate":"2027-01-01","timezone":"Asia/Riyadh","schemaVersion":2,"directoryTotal":2500,"directoryPageSize":24,"searchDebounceMs":180,"interactiveHotspotMapsApplicable":false};
 
       /* (2) القاموس اللغوي ثنائي اللغة UI (AR / EN — diff = 0) */
-      var UI = {"ar":{"dir":"rtl","brand":"سند","brandBarDesc":"مساحة سرّية للدعم النفسي الأولي","title":"سند | SANAD | مساحة سرّية للدعم النفسي الأولي","skip":"الانتقال إلى المحتوى الرئيسي","langSwitch":"EN","navLabel":"التنقل السريع بين الأقسام","menuOpen":"القائمة","menuClose":"إغلاق القائمة","themeDark":"ليلي","themeLight":"نهاري","themeToDark":"تفعيل الوضع الليلي","themeToLight":"تفعيل الوضع النهاري","nav":{"home":"الرئيسية","screening":"الفحص","grounding":"التهدئة","sources":"المرجعيات","faq":"أسئلة وأجوبة"},"offline":"الاتصال بالإنترنت منقطع حالياً. تمارين التهدئة والصفحة متاحة محلياً دون اتصال.","kicker":"سرّي · مجاني · مبني على أدلة علمية موثوقة","heroTitle":"مساحة هادئة وسرّية للدعم النفسي الأولي","heroSub":"فحص استرشادي بمقياسَي PHQ-9 وGAD-7، ومساعد إرشادي بضوابط سلامة، وتمارين تهدئة فورية تعمل على جهازك حتى دون إنترنت.","heroCta":"ابدأ الفحص السرّي الآن","heroCta2":"تمارين التهدئة","trust":["بلا تسجيل أو أسماء","لا تُحفظ المحادثات","أرقام طوارئ فورية","يعمل دون إنترنت"],"stats":[["16","سؤالاً معتمداً","PHQ-9 وGAD-7 + بند التأثير"],["3 دقائق","مدة الفحص","توجيه فوري على جهازك"],["4","أدوات تهدئة","تنفس، حواس، عضلات، أمان"],["24/7","خطوط المساندة","997 · 999 · 937 · 1919"]],"pillarsH":"أدوات «سند» الأساسية","pillarsS":"مساحة هادئة تجمع لك الفحص الأولي وتمارين التهدئة والإرشاد الموثّق في مكان واحد.","pillars":[{"kind":"screening","icon":"check","title":"فحص استرشادي موثوق","desc":"مقياسا PHQ-9 للمزاج وGAD-7 للقلق مع شريط شدة واضح وتوجيه فوري وهادئ.","bullets":["نتيجة فورية في جلستك","ملخص مجهول الهوية جاهز للنسخ","لا يغادر جهازك أبداً"]},{"kind":"grounding","icon":"wind","title":"تمارين تهدئة فورية","desc":"تنفس ⁦4-4-6⁩، وتأريض الحواس ⁦5-4-3-2-1⁩، وإرخاء العضلات، وروتين المساء، وخطة الأمان.","bullets":["متاحة دون اتصال بالإنترنت","مؤقّت هادئ يتوقف تلقائياً","خطة أمان مؤقتة قابلة للنسخ"]},{"kind":"listening","icon":"chat","title":"مساعد بضوابط سلامة","desc":"ينصت إليك بلغة بسيطة وفق إطار WHO، دون تشخيص أو أدوية، ويُبرز الدعم العاجل عند الحاجة.","bullets":["ضوابط أمان واضحة","دون تشخيص أو وصفات دوائية","إبراز فوري لأرقام المساعدة"]}],"journeyH":"كيف يرافقك «سند» في ثلاث خطوات","journeyS":"ثلاث خطوات بسيطة تمنحك وضوحاً وهدوءاً دون عناء.","journey":[["01","check","قيّم مؤشراتك بسرّية","أجب عن 16 سؤالاً قصيراً حول آخر أسبوعين دون اسمك أو بريدك."],["02","pulse","افهم الخطوة المناسبة","تعرّف على مستوى الشدة وحدود المقياسين مع توصيات عملية موثّقة."],["03","wind","هدّئ نفسك أو تواصل","مارس تمارين التهدئة الفورية أو تواصل مع مركز الصحة 937 متى احتجت."]],"privacyInputWarn":"تنبيه خصوصية: لا تدخل رقم الهوية الوطنية أو رقم الملف الطبي أو أي بيانات شخصية تعريفية في هذه الحقول.","scTitle":"فحص أولي سرّي للمزاج والقلق","scIntro":"يعتمد على مقياسَي PHQ-9 وGAD-7 مع بند اختياري للأثر اليومي، ويجري كاملاً على جهازك دون إرسال أي بيانات.","scDisc":"أداة توجيه أولية لا تُغني عن التشخيص الطبي لدى طبيب أو أخصائي مرخّص، ولا تتطلب أي بيانات شخصية.","scStart":"ابدأ الفحص الآن","scPrev":"رجوع","scSkip":"تخطّي وإظهار النتيجة","scRestart":"إعادة الفحص","scSave":"حفظ في الجلسة الحالية","scSaved":"حُفظ للجلسة","scClear":"مسح السجل","scHist":"نتائج الجلسة الحالية (تُمسح عند إغلاق الصفحة):","scFuncQ":"سؤال إضافي (اختياري): ما مدى صعوبة قيامك بعملك أو مهامك اليومية بسبب هذه الصعوبات؟","phqLead":"خلال الأسبوعين الماضيين، كم مرة أزعجك:","gadLead":"خلال الأسبوعين الماضيين، كم مرة عانيت من:","opts":["أبداً","عدة أيام","أكثر من نصف الأيام","تقريباً كل يوم"],"funcOpts":["غير صعب إطلاقاً","صعب بعض الشيء","صعب جداً","صعب للغاية"],"phq9":["قلة الاهتمام أو المتعة في فعل الأشياء","الشعور بالإحباط أو الحزن أو اليأس","صعوبة في النوم أو النوم أكثر من اللازم","الشعور بالتعب أو قلة الطاقة","ضعف الشهية أو الإفراط في الأكل","الشعور بسوء تجاه نفسك أو أنك فاشل أو خذلت نفسك أو أسرتك","صعوبة في التركيز على الأشياء","بطء ملحوظ في الحركة أو الكلام، أو العكس: توتر وحركة زائدة","أفكار بأنك ستكون أفضل حالاً لو لم تكن موجوداً، أو أفكار بإيذاء نفسك"],"gad7":["الشعور بالعصبية أو القلق أو التوتر","عدم القدرة على إيقاف القلق أو السيطرة عليه","القلق الزائد بشأن أمور مختلفة","صعوبة في الاسترخاء","التململ لدرجة صعوبة الجلوس بهدوء","الانزعاج أو العصبية بسهولة","الخوف من أن شيئاً سيئاً قد يحدث"],"sev":{"minimal":"خفيف جداً","mild":"خفيف","moderate":"متوسط","moderately_severe":"متوسط إلى شديد","severe":"شديد"},"routes":{"wellbeing":{"t":"مؤشراتك الحالية مطمئنة:","s":"لا تظهر إجاباتك علامات ضغط مرتفعة خلال الأسبوعين الماضيين.","tips":["نوم منتظم وحركة يومية خفيفة","وقت للتواصل مع من تحب","عُد للفحص إذا تغيّر شعورك"]},"self_help":{"t":"علامات ضغط خفيفة:","s":"هذا شائع، وغالباً تساعد خطوات بسيطة. جرّب ما يلي:","tips":["تمرين تنفس بطيء (⁦4-4-6⁩) لخمس دقائق","تنظيم النوم وتقليل الكافيين مساءً","الحديث مع شخص تثق به","تدوين ما يشغل بالك في ورقة فكّ الارتباط"]},"see_specialist":{"t":"ننصحك بالتحدث مع مختص:","s":"إجاباتك تشير إلى أن الدعم المتخصص قد يفيدك. طلب المساعدة خطوة قوة.","tips":["احجز موعداً مع أخصائي نفسي أو طبيب","اتصل بمركز الصحة الموحد 937 للتوجيه","شارك شخصاً قريباً منك بما تمرّ به"]},"urgent":{"t":"سلامتك تهمّنا الآن:","s":"إجاباتك تشير إلى أنك تمرّ بوقت صعب جداً. لا تبقَ وحدك — تواصل الآن مع جهة مساعدة.","tips":["أخبر شخصاً قريباً منك أن يبقى معك","ابتعد عن أي شيء قد تؤذي به نفسك","اتصل بالأرقام الظاهرة أعلاه فوراً (997 · 999 · 937 · 1919، أو 911 حيث يتوفر)"]}},"grTitle":"حقيبة التهدئة الفورية","grSub":"أدوات عملية هادئة متاحة محلياً حتى دون إنترنت.","grTabs":{"breath":"التنفس","sensory":"تأريض ⁦5-4-3-2-1⁩","pmr":"إرخاء العضلات","safety":"خطة الأمان"},"breathReady":"جاهز للبدء","breathStart":"ابدأ","breathPause":"إيقاف","breathReset":"إعادة","breathPhases":["شهيق هادئ","ثبّت النفس","زفير بطيء"],"breathCyclesLbl":"الدورات المكتملة:","senses":[[5,"أشياء تراها","لاحظ خمسة تفاصيل واضحة أمامك."],[4,"أشياء تلمسها","لاحظ أربعة ملامس قريبة منك."],[3,"أصوات تسمعها","أصغِ لثلاثة أصوات خفيفة في المكان."],[2,"روائح تميّزها","انتبه لرائحتين في الهواء المحيط."],[1,"مذاق أو رشفة ماء","تذكّر أنك هنا والآن بأمان."]],"pmrGroups":[["اليدان والساعدان","اقبض كفّيك بلطف دون ألم.","افتح يديك ببطء ودع أصابعك تسترخي."],["الكتفان","ارفع كتفيك برفق نحو أذنيك.","أسقط كتفيك مع زفير طويل."],["الجبهة والفك","اعقد حاجبيك برفق دون ضغط على الأسنان.","أرخِ الجبهة والفك تماماً."],["البطن والصدر","خذ نفساً عميقاً وشدّ البطن بلطف.","أطلق الزفير ببطء ودع البطن يلين."],["الساقان والقدمان","اضغط قدميك برفق على الأرض.","أرخِ ساقيك واشعر بثقلهما المريح."]],"pmrTense":"شدّ لطيف","pmrRelease":"إرخاء كامل","spTitle":"خطة الأمان الشخصية (في ذاكرة الجلسة فقط):","spFields":[["warningSigns","1. علامات الإنذار المبكرة","مثال: اضطراب النوم، العزلة…"],["copingStrategies","2. خطوات تهدئة ذاتية","مثال: التنفس ⁦4-4-6⁩، المشي الهادئ…"],["safePlaces","3. أماكن آمنة ومريحة","مثال: غرفة الجلوس، حديقة قريبة…"],["trustedContacts","4. أشخاص موثوقون (اختياري)","تبقى مؤقتاً في جلستك فقط"],["environmentSafety","5. خطوة لجعل محيطي أكثر أماناً","مثال: وجود شخص قريب معي…"]],"spSave":"حفظ في الجلسة","spSaved":"حُفظ للجلسة","spCopyPlan":"نسخ خطة الأمان كنص","spClear":"مسح","errUnhookEmpty":"اكتب فكرة أو إحساساً جسدياً أو خطوة واحدة على الأقل قبل الحفظ.","errSleepEmpty":"اختر خطوة واحدة أو اكتب ملاحظة قبل الحفظ.","errPlanEmpty":"املأ حقلاً واحداً على الأقل من خطة الأمان قبل الحفظ.","srcTitle":"المرجعيات والدليل المفهرس","srcSub":"جميع بنود الفحص وتمارين التهدئة وضوابط المساعد تستند إلى مراجع علمية منشورة.","chatName":"المساعد الذكي","chatSub":"دعم أولي · من محتوى الصفحة","chatScopeNote":"دعم أولي فقط — لا يغني عن المختص.","chatWelcome":"حيّاك الله. أسمعك بسرّية وهدوء، دون تشخيص أو أدوية. حدّثني عن شعورك، أو اسأل عن القلق والنوم والاكتئاب والعلاج النفسي وأين تجد الدعم.","chatPh":"اكتب ما تشعر به…","chatSend":"إرسال","chatClose":"إغلاق","scopeTitle":"نطاق البحث:","clearChat":"مسح المحادثة","chatStarters":["تهدئة الآن","شرح الفحص","أرقام المساعدة"],"moodTitle":"كيف تشعر في هذه اللحظة؟","moodEyebrow":"تأمل يومي سريع · في ذاكرة الجلسة الحالية فقط","moodSub":"اختر أقرب حالة تصف شعورك الآن لتظهر لك خطوة لطيفة ومناسبة دون إرسال أي بيانات.","moodPh":"ملاحظة قصيرة اختيارية لنفسك…","moodSave":"تسجيل اللحظة للجلسة","moodSaved":"تم التسجيل","moodClear":"مسح السجل","moodRecent":"آخر حالاتك في هذه الجلسة:","moods":[["calm","sun","هادئ ومطمئن","جميل أن تشعر بهذا التوازن. حافظ على روتينك المريح ويمكنك العودة لأي أداة متى رغبت.","تصفّح التهدئة","grounding"],["steady","smile","مستقر نوعاً ما","دقيقة من التنفس الهادئ تساعد على تثبيت هذا التوازن طوال يومك.","افتح التنفس","grounding"],["tired","moon","متعب أو مرهق","الإرهاق إشارة تستحق الاستراحة. خفّف الوتيرة وجرّب روتين المساء أو إرخاء العضلات.","افتح روتين المساء","sleep"],["tense","zap","متوتر أو قلق","عندما يرتفع التوتر يساعد الزفير البطيء (⁦4-4-6⁩) على تهدئة الجسد خلال دقائق.","ابدأ التنفس ⁦4-4-6⁩","grounding"],["low","rain","مثقل أو حزين","لا بأس إن كان اليوم ثقيلاً. يمكنك إجراء الفحص الأولي السرّي أو التحدث مع المساعد.","ابدأ الفحص الأولي","screening"]],"supTitle":"كيف تساند شخصاً يمرّ بضيق نفسي؟","supSub":"تنقّل بين المبادئ الثلاثة (WHO PFA) لمعرفة ما يساعد وما يُفضّل تجنّبه.","supHelps":"ما يساعد فعلاً:","supAvoid":"ما يُفضّل تجنّبه:","supCopy":"نسخ العبارة","supTabs":[["look","eye","1. انظر (السلامة)","انتبه أولاً لسلامة الشخص ومحيطه قبل أي حديث مطوّل.",["تأكد أنه في مكان هادئ وآمن","لاحظ علامات الإرهاق الشديد دون استعجال","اجعل 997 و999 و937 و920033360 و1919 في متناولك (و911 حيث يتوفر)"],["إهمال إشارات الخطر","الضغط عليه ليتحدث أمام الآخرين","التقليل من مشاعره"],"«أنا معك الآن في مكان هادئ. سلامتك أهم شيء، ولا داعي للعجلة في الكلام.»"],["listen","chat","2. استمع (التعاطف)","الإنصات الهادئ دون مقاطعة يخفّف الشعور بالوحدة.",["أنصت بإصغاء صادق ودون تشتيت","اعترف بصعوبة ما يشعر به","اسأله بلطف ما يحتاجه الآن"],["قول «أنت تبالغ»","تقديم مواعظ أو تشخيصات طبية","إجباره على تذكّر تفاصيل مؤلمة"],"«أفهم أن هذا الموقف ثقيل عليك فعلاً. أنا هنا لأسمعك وقتما تكون مستعداً.»"],["link","shield","3. وجّه (للدعم)","ساعده على الوصول لخطوة عملية أو جهة دعم موثوقة.",["اعرض تجربة تمرين تنفس هادئ معاً","اقترح الاتصال بمركز الصحة 937","احترم وتيرته واستقلالية قراره"],["إعطاء وعود غير مؤكدة","التوصية بأدوية أو تغيير جرعات","تركه وحده عند وجود خطر مباشر"],"«يمكننا معاً تجربة تمرين تنفس قصير، أو الاتصال بمركز الصحة 937 مجاناً.»"]],"faqEyebrow":"أسئلة وأجوبة","faqTitle":"أسئلة وأجوبة","faqSub":"إجابات واضحة ومختصرة حول الخصوصية وآلية الاستخدام.","faqItems":[["هل يُعدّ فحصا PHQ-9 وGAD-7 تشخيصاً طبياً؟","لا. المقياسان أداتان استرشاديتان أوليتان فقط، ولا تغنيان عن التقييم المهني لدى طبيب أو أخصائي مرخّص."],["هل تُحفظ إجاباتي أو محادثاتي؟","تعمل جميع الأدوات داخل متصفحك مباشرة دون إرسال أي بيانات إلى خارج جهازك، وتُدار التفضيلات والسجلات مؤقتاً في ذاكرة الجلسة الحالية فقط دون استخدام تخزين دائم أو ملفات تعريف ارتباط، وتُمسح تلقائياً عند إغلاق الصفحة أو إعادة تحميلها."],["هل يعمل الموقع دون إنترنت؟","نعم لأدوات الفحص والتهدئة وخطة الأمان والمرجعيات بعد أول زيارة. أما المساعد الذكي فيحتاج إلى اتصال بالإنترنت."],["متى أتصل بـ 937 أو 920033360 أو 1919، ومتى أتصل بـ 997 أو 999 أو 911؟","• 997: الإسعاف والطوارئ الطبية.\n• 999: الخطر المباشر (الدوريات الأمنية).\n• 911: الطوارئ الموحد في الرياض ومكة المكرمة والمدينة المنورة والشرقية فقط؛ وفي عسير وبقية المناطق اتصل بـ 997 أو 999.\n• 937: استشارات طبية ونفسية، مجاناً على مدار الساعة.\n• 920033360: استشارات نفسية من المركز الوطني لتعزيز الصحة النفسية، في ساعات عمل محددة.\n• 1919: بلاغات العنف الأسري بسرية، على مدار الساعة."],["كيف أحذف بياناتي المؤقتة أثناء الجلسة؟","اضغط أزرار «مسح السجل» و«مسح» و«مسح المحادثة» داخل كل أداة في أي لحظة، أو أغلق الصفحة وأعد تحميلها لتُمسح تلقائياً من ذاكرة الجلسة."]],"scCopySum":"نسخ ملخص نصي","scCopiedSum":"تم النسخ","scPrintSum":"طباعة الملخص","printFallbackMsg":"تعذّرت الطباعة في هذا المتصفح. احفظ التقرير صورةً أو شاركه بدلاً من ذلك.","trendTitle":"تغيّر مؤشراتك خلال الجلسة","trendNeed":"سجّل نتيجتين على الأقل ليظهر لك مسار المقارنة الزمني.","trendMood":"المزاج PHQ-9","trendAnx":"القلق GAD-7","grExtraTabs":{"unhook":"فكّ الارتباط","sleep":"روتين المساء"},"pausedTab":"تم إيقاف المؤقت تلقائياً عند مغادرة التبويب.","unhookTitle":"ورقة فكّ الارتباط بالأفكار","unhookSub":"خطوات لطيفة لتخفيف قبضة الأفكار المرهقة، وتبقى مؤقتاً في جلستك فقط.","unhookThought":"1. ما الفكرة الثقيلة التي تتكرر الآن؟","unhookThoughtPh":"مثال: لن أتمكن من تجاوز هذا الضغط…","unhookPrefix":"إعادة صياغة هادئة: «ألاحظ أن لديّ فكرة تقول إن: ","unhookBody":"2. أين تشعر بها في جسدك الآن؟","unhookBodyPh":"مثال: شد في الكتفين، ضيق خفيف…","unhookAct":"3. خطوة صغيرة لطيفة تنسجم مع قيمك:","unhookActPh":"مثال: شرب ماء، مشي 5 دقائق…","sleepTitle":"روتين تهدئة المساء قبل النوم","sleepSub":"خطوات بسيطة لتقليل الترقّب الذهني قبل النوم.","sleepProg":"المكتمل","sleepPark":"دفتر ركن القلق للغد (اختياري)","sleepParkPh":"اكتب فكرة تشغل بالك لتركنها خارج السرير…","sleepItems":[["dim","خفّض الإضاءة والشاشات قبل النوم بـ 30 دقيقة","قلّل السطوع وتجنّب الأخبار أو النقاشات المرهقة."],["caff","توقف عن المنبهات قبل النوم بعدة ساعات","القهوة والشاي والمشروبات الغازية قد تزيد الأرق."],["breath","مارس 3 دورات تنفس إيقاعي (⁦4-4-6⁩)","زفير أطول من الشهيق يساعد على تهدئة الجسد."],["park","اركن مهام الغد خارج ذهنك","اكتب فكرة أو مهمتين هنا لتؤجلهما للصباح."],["temp","اجعل الغرفة هادئة ومريحة","التهوية اللطيفة تقلل التململ الليلي."]],"srcSearchPh":"ابحث في المرجعيات (عربي / إنجليزي)…","srcCount":"النتائج","srcEmpty":"لا توجد مرجعيات مطابقة لبحثك.","srcReset":"إعادة ضبط البحث","tblScore":"الدرجة","tblLvl":"المستوى","tblGuide":"التوجيه","phqBandTitle":"جدول درجات مقياس المزاج (PHQ-9)","phqBandSub":"لتقدير شدة أعراض الاكتئاب والمزاج خلال آخر أسبوعين (0–27).","gadBandTitle":"جدول درجات مقياس القلق (GAD-7)","gadBandSub":"لتقدير شدة أعراض القلق والتوتر خلال آخر أسبوعين (0–21).","phqBands":[["0–4","minimal","مؤشرات مطمئنة — استمر على روتينك المتوازن."],["5–9","mild","دعم ذاتي وتمارين تهدئة ومتابعة خفيفة."],["10–14","moderate","يُستحسن التحدث مع مختص أو مركز 937."],["15–19","moderately_severe","توصية واضحة بتقييم مهني قريب."],["20–27","severe","اطلب دعماً متخصصاً فورياً: اتصل بـ 997 أو 999 أو 937."]],"gadBands":[["0–4","minimal","قلق في الحد الأدنى المعتاد."],["5–9","mild","تمارين تنفس وتأريض وتنظيم للنوم."],["10–14","moderate","استشارة مختص أو مركز 937 مفيدة جداً."],["15–21","severe","توصية بتقييم عاجل أو مساندة فورية."]],"emergencyTitle":"أرقام المساعدة الفورية","emergencySub":"في حال وجود خطر مباشر أو حاجة لمساندة عاجلة على مدار الساعة، اتصل مباشرة أو انسخ الرقم:","emergencyCall":"اتصال مباشر","emergencyCards":[{"icon":"ambulance","title":"الإسعاف — الهلال الأحمر السعودي","role":"الطوارئ الطبية ونقل الحالات الحرجة على مدار الساعة","num":"997"},{"icon":"shieldAlert","title":"الدوريات الأمنية","role":"استجابة الشرطة الفورية للحالات الأمنية والطارئة والعاجلة","num":"999"},{"icon":"shieldAlert","title":"الطوارئ الموحد (العمليات الأمنية)","role":"الرياض ومكة والمدينة والشرقية فقط. في عسير وبقية المناطق اتصل 997 أو 999","num":"911"},{"icon":"heartPulse","title":"مركز اتصال وزارة الصحة","role":"استشارات طبية واستقبال البلاغات على مدار الساعة","num":"937"},{"icon":"shield","title":"بلاغات العنف الأسري — وزارة الموارد البشرية","role":"استقبال البلاغات والحماية بسرية تامة على مدار الساعة 24/7","num":"1919"},{"icon":"heartPulse","title":"الاستشارات النفسية","role":"المركز الوطني لتعزيز الصحة النفسية — في أوقات الدوام، ليس للطوارئ","num":"920033360"}],"contacts":[["الإسعاف","997"],["الدوريات","999"],["الصحة 937","937"],["بلاغات العنف","1919"],["الموحّد (مناطق محددة)","911"]],"copy":"نسخ","copied":"تم النسخ","copyFail":"النسخ غير متاح — انسخ النص يدوياً.","ftCopy":"جميع الحقوق محفوظة © 2026 سند SANAD | مساحة سرّية للدعم النفسي الأولي","ftCredit":"تنفيذ: المهندس نايف حسن آل سكران","backToTop":"العودة إلى الأعلى","legalTitle":"الخصوصية وشروط الاستخدام","legalIntro":"توضح هذه الوثائق سياسة حماية الخصوصية وشروط الاستفادة من سند | SANAD. كما تبين آلية إدارة التفضيلات المؤقتة أثناء التصفح لضمان تجربة استخدام آمنة وموثوقة.","legalBtns":{"privacy":"سياسة الخصوصية","terms":"شروط الاستخدام","storage":"إشعار التخزين المحلي"},"legal":{"privacy":["سياسة الخصوصية",["لا يطلب سند | SANAD اسمك أو بريدك الإلكتروني أو رقم هاتفك أو رقم هويتك الوطنية أو ملفك الطبي.","تعمل جميع الأدوات داخل متصفحك مباشرة دون إرسال إجابات الفحص أو خطة الأمان أو المحادثة إلى أي خادم خارجي. يقتصر التواصل الخارجي على النقر الاختياري لروابط الاتصال الهاتفي أو المراجع العلمية الموثّقة."]],"terms":["شروط الاستخدام",["يُعد سند | SANAD خدمة توعوية وإرشادية للدعم النفسي الأولي، ولا يمثّل تشخيصاً طبياً أو بديلاً عن تقييم الطبيب أو المختص النفسي المرخّص.","عند وجود خطر مباشر اتصل بالدوريات الأمنية (999)، وللحالات الطبية الطارئة بالإسعاف (997)، وللاستشارات بمركز الصحة (937)، ولبلاغات العنف الأسري بمركز (1919)، وللاستشارات النفسية (920033360)، و(911) في الرياض ومكة والمدينة والشرقية."]],"storage":["إشعار التخزين المحلي",["لا يستخدم سند | SANAD ملفات تعريف الارتباط أو التخزين المحلي الدائم في المتصفح، حفاظاً على خصوصية الزائر.","تُحفظ تفضيلات التصفح والبيانات المدخلة مؤقتاً (مثل اللغة والبحث والفلاتر ونتائج الجلسة وخطة الأمان) في ذاكرة الجلسة الحالية فقط، وتُمسح تلقائياً عند إغلاق الصفحة أو إعادة تحميلها."]]},"report":{"open":"تقريري: حفظ ومشاركة","title":"تقرير الفحص الأولي","mood":"المزاج","anxiety":"القلق","same":"لم يتغير عن فحصك السابق","up":"أعلى بـ {n} من فحصك السابق","down":"أقل بـ {n} من فحصك السابق","nameLabel":"الاسم","nameOptional":"الاسم (اختياري)","noteOptional":"ملاحظات أحب أن أخبر بها المختص (اختياري)","noteTitle":"ملاحظاتي","includeAnswers":"أضف إجاباتي على كل سؤال","answersTitle":"إجاباتي خلال الأسبوعين الماضيين","helpTitle":"أرقام المساعدة","safety":"ظهر في الإجابات ما يستدعي تواصلاً عاجلاً. لا تبقَ وحدك، واتصل الآن بأحد أرقام المساعدة.","disclaimer":"هذا فحص أولي للتوجيه، وليس تشخيصاً طبياً. اعرضه على مختص لتقييم حالتك.","privacy":"يُنشأ التقرير على جهازك فقط ولا يُرسل إلينا. بعد حفظه أو مشاركته يصبح في عهدتك، فانتبه لمن يطّلع عليه.","saveImage":"حفظ كصورة","share":"مشاركة","print":"طباعة أو PDF","close":"إغلاق","failed":"تعذّر إنشاء الصورة. استخدم الطباعة."},"ai":{"sub":"ذكاء اصطناعي · دعم أولي","welcome":"حيّاك الله. أنا مساعد يعمل بالذكاء الاصطناعي، ولست مختصاً بشرياً، وقد أخطئ. حدّثني عمّا تشعر به.","consent":"لأرد عليك بالذكاء الاصطناعي، تُرسل رسائلك في هذه المحادثة عبر الإنترنت إلى خدمة ذكاء اصطناعي خارجية (Cloudflare) قد تعالجها خارج المملكة، وقد تتضمن معلومات عن صحتك النفسية. لا تكتب اسمك أو هويتك أو أي بيانات تعرّف بك. بموافقتك تقرّ أن عمرك 18 سنة أو أكثر.","yes":"أوافق","no":"لا أوافق","declined":"تمام، لن يُرسل شيء. سأرد عليك من محتوى الصفحة فقط.","thinking":"يكتب…","error":"تعذّر الوصول إلى المساعد الذكي الآن. حاول بعد قليل، وإن كنت في خطر فاتصل بـ 997 أو 999.","trust":"لا يحفظ الموقع محادثتك","privacy":"الفحص وأدوات التهدئة تعمل داخل جهازك. أما المساعد الذكي فيرسل رسائلك، بعد موافقتك، إلى خدمة الذكاء الاصطناعي من Cloudflare للرد عليك، وقد تُعالج خارج المملكة. لا يحفظ الموقع المحادثة، ويخضع تعامل مزود الخدمة معها لسياسته."}},"en":{"dir":"ltr","brand":"SANAD","brandBarDesc":"Confidential Psychological First Aid","title":"SANAD | سند | Confidential Psychological First Aid","skip":"Skip to main content","langSwitch":"عربي","navLabel":"Quick section navigation","menuOpen":"Menu","menuClose":"Close menu","themeDark":"Dark","themeLight":"Light","themeToDark":"Switch to dark mode","themeToLight":"Switch to light mode","nav":{"home":"Home","screening":"Screening","grounding":"Calm","sources":"References","faq":"Q&A"},"offline":"You are offline. Calming exercises and this page remain fully available locally.","kicker":"Confidential · Free · Evidence-based","heroTitle":"A calm, confidential space for psychological first aid","heroSub":"Validated PHQ-9 & GAD-7 screening, safety-guarded listening grounded in WHO guidelines, and offline calming tools directly on your device.","heroCta":"Start Private Check","heroCta2":"Calming Tools","trust":["No sign-up or names","Chats are not saved","Emergency numbers","Works offline"],"stats":[["16","Validated items","PHQ-9 & GAD-7 + impact"],["3 min","Screening time","Instant on-device guidance"],["4","Calming tools","Breath, senses, PMR, safety"],["24/7","Support lines","997 · 999 · 937 · 1919"]],"pillarsH":"Core SANAD Tools","pillarsS":"Everything you need for private orientation, calm grounding, and trusted references.","pillars":[{"kind":"screening","icon":"check","title":"Trusted Screening","desc":"PHQ-9 mood (9 items + functional impact) and GAD-7 anxiety (7 items) with clear severity bars.","bullets":["Instant in-session result","Copyable anonymous summary","Never leaves your device"]},{"kind":"grounding","icon":"wind","title":"Instant Calming Tools","desc":"4-4-6 breathing, 5-4-3-2-1 sensory grounding, PMR, evening routine, and a session safety plan.","bullets":["Works offline anytime","Auto-pausing paced timer","Copyable private safety plan"]},{"kind":"listening","icon":"chat","title":"Safety-Guarded Assistant","desc":"Simple empathetic listening under WHO PFA without diagnosis or medications.","bullets":["Rule-based safety checks","No diagnosis or prescriptions","Immediate crisis hotline trigger"]}],"journeyH":"How SANAD supports you in three steps","journeyS":"Simple, calm flow without long forms or clutter.","journey":[["01","check","Check in privately","Answer 16 brief items about the last two weeks without your name."],["02","pulse","Understand your next step","Review clinical thresholds and practical recommendations clearly."],["03","wind","Calm or connect","Use offline grounding tools or call 937 and specialists when needed."]],"privacyInputWarn":"Privacy notice: Do not enter your national ID, medical record number, or personal identifying information in these fields.","scTitle":"Confidential Mood & Anxiety Screening","scIntro":"Uses PHQ-9 (9 items), GAD-7 (7 items), and an optional daily-impact item. Everything runs on your device and no data is sent.","scDisc":"This is an initial guidance tool and does not replace diagnosis by a licensed doctor or specialist. No personal information is requested.","scStart":"Start Screening","scPrev":"Back","scSkip":"Skip & Show Result","scRestart":"Retake","scSave":"Save in session","scSaved":"Saved for session","scClear":"Clear history","scHist":"Current session results (cleared on reload/close):","scFuncQ":"Optional item: How difficult have these problems made it to work, manage home tasks, or get along with others?","phqLead":"Over the last 2 weeks, how often have you been bothered by:","gadLead":"Over the last 2 weeks, how often have you experienced:","opts":["Not at all","Several days","More than half the days","Nearly every day"],"funcOpts":["Not difficult at all","Somewhat difficult","Very difficult","Extremely difficult"],"phq9":["Little interest or pleasure in doing things","Feeling down, depressed, or hopeless","Trouble falling or staying asleep, or sleeping too much","Feeling tired or having little energy","Poor appetite or overeating","Feeling bad about yourself, or that you are a failure or have let yourself or your family down","Trouble concentrating on things","Moving or speaking noticeably slowly, or the opposite: being much more fidgety or restless than usual","Thoughts that you would be better off dead, or of hurting yourself"],"gad7":["Feeling nervous, anxious, or on edge","Not being able to stop or control worrying","Worrying too much about different things","Trouble relaxing","Being so restless that it is hard to sit still","Becoming easily annoyed or irritable","Feeling afraid as if something awful might happen"],"sev":{"minimal":"Minimal","mild":"Mild","moderate":"Moderate","moderately_severe":"Moderately Severe","severe":"Severe"},"routes":{"wellbeing":{"t":"Your indicators look steady","s":"Your answers do not show elevated distress over the past two weeks.","tips":["Keep steady sleep and daily gentle movement","Make time to connect with loved ones","Return to check in anytime your mood shifts"]},"self_help":{"t":"Mild signs of stress","s":"This is common and small steady steps often help:","tips":["Practice 4-4-6 breathing for five minutes","Steady your sleep routine and ease late caffeine","Talk with someone you trust","Use the thought unhooking worksheet"]},"see_specialist":{"t":"Consider speaking with a specialist","s":"Your indicators suggest professional support could help. Reaching out is a sign of strength.","tips":["Schedule a visit with a licensed clinician","Call Health Center 937 for confidential guidance","Share how you feel with a trusted person"]},"urgent":{"t":"Your safety matters right now","s":"Please do not stay alone — reach out for immediate support.","tips":["Ask someone close to stay with you","Move away from anything that could cause harm","Call 997, 999, 937, or 1919 (or 911 where available) right away"]}},"grTitle":"Instant Calming Kit","grSub":"Practical calming tools available offline directly on your device.","grTabs":{"breath":"Breathing","sensory":"5-4-3-2-1","pmr":"Muscle Relief","safety":"Safety Plan"},"breathReady":"Ready","breathStart":"Start","breathPause":"Pause","breathReset":"Reset","breathPhases":["Calm Inhale","Hold","Slow Exhale"],"breathCyclesLbl":"Completed cycles:","senses":[[5,"Things you see","Quietly notice five clear details around you."],[4,"Things you touch","Notice four textures close to you."],[3,"Sounds you hear","Listen for three subtle sounds in the room."],[2,"Smells you notice","Take a calm breath and notice two scents."],[1,"Taste or sip of water","Remember that you are here and safe right now."]],"pmrGroups":[["Hands & forearms","Gently clench your fists without pain.","Slowly open your hands and let fingers soften."],["Shoulders","Lift your shoulders softly toward your ears.","Drop them down on a long exhale."],["Forehead & jaw","Furrow softly without clenching teeth.","Release your forehead and jaw completely."],["Abdomen & chest","Inhale and gently tense your core.","Exhale slowly and soften your belly."],["Legs & feet","Press your feet gently into the floor.","Relax your legs and feel their comfortable weight."]],"pmrTense":"Gentle tense","pmrRelease":"Full release","spTitle":"Personal Safety Plan (session memory only)","spFields":[["warningSigns","1. Early warning signs","e.g., disrupted sleep, withdrawal…"],["copingStrategies","2. Self-soothing steps","e.g., 4-4-6 breathing, short walk…"],["safePlaces","3. Calm safe places","e.g., living room, quiet park…"],["trustedContacts","4. Trusted contacts (optional)","Held in current session memory only"],["environmentSafety","5. Making my space safer","e.g., asking someone trusted to stay nearby…"]],"spSave":"Save in session","spSaved":"Saved for session","spCopyPlan":"Copy plan as text","spClear":"Clear","errUnhookEmpty":"Write at least one thought, body sensation, or action before saving.","errSleepEmpty":"Check at least one step or write a note before saving.","errPlanEmpty":"Fill in at least one safety plan field before saving.","srcTitle":"References & Indexed Directory","srcSub":"Every screening item, calming tool, and safety rule relies on published references.","chatName":"Smart Assistant","chatSub":"First aid · Answers from this page","chatScopeNote":"First aid only — not a substitute for care.","chatWelcome":"Welcome. I listen calmly, with no diagnosis or medication. Tell me how you feel, or ask about anxiety, sleep, depression, therapy and where to find support.","chatPh":"Write what you feel…","chatSend":"Send","chatClose":"Close","scopeTitle":"Scope:","clearChat":"Clear chat","chatStarters":["Calm now","PHQ-9 & GAD-7","Help lines"],"moodTitle":"How are you feeling right now?","moodEyebrow":"Quick daily check-in · Current session memory only","moodSub":"Pick the closest state to see one gentle next step. Nothing leaves your device.","moodPh":"Optional short note for yourself…","moodSave":"Log for session","moodSaved":"Logged","moodClear":"Clear log","moodRecent":"Recent logs in this session:","moods":[["calm","sun","Calm & steady","Glad you feel balanced. Keep your supportive routine and return anytime.","Open calming tools","grounding"],["steady","smile","Mostly okay","A minute of slow breathing helps protect this steadiness through your day.","Try breathing","grounding"],["tired","moon","Tired or drained","Fatigue deserves gentle pacing. Try the evening wind-down or short muscle relief.","Open sleep routine","sleep"],["tense","zap","Tense or anxious","A slower exhale (4-4-6) can ease physical tension in just a couple of minutes.","Start 4-4-6 breathing","grounding"],["low","rain","Heavy or low","Hard days happen. Take the anonymous screening or chat calmly with the assistant.","Start screening","screening"]],"supTitle":"How to support someone in distress","supSub":"Switch between the three WHO PFA principles to see what helps and what to avoid.","supHelps":"What helps:","supAvoid":"What to avoid:","supCopy":"Copy phrase","supTabs":[["look","eye","1. Look (Safety)","Check safety and surroundings before long conversations.",["Ensure they are in a quiet, safe spot","Notice signs of severe distress without rushing","Keep 997, 999, 937, 920033360 and 1919 (and 911 where available) ready if risk appears"],["Ignoring warning signs","Pressuring them to talk in front of others","Minimizing their feelings"],"\"I am here with you in a quiet place. Your safety comes first, and there is no rush.\""],["listen","chat","2. Listen (Empathy)","Calm listening without interruption eases isolation.",["Listen attentively without phone distractions","Acknowledge how heavy this feels","Ask gently what they need right now"],["Saying \"you are overreacting\"","Lecturing or diagnosing medically","Forcing painful details"],"\"I hear how heavy this feels for you. I am here to listen whenever you are ready.\""],["link","shield","3. Link (Support)","Connect them to one small step or trusted support line.",["Offer to try a brief breathing cycle together","Suggest calling 937 for guidance","Respect their pace and autonomy"],["Making promises you cannot keep","Recommending medications or doses","Leaving them alone in immediate danger"],"\"We can try a short breathing exercise together, or call 937 for free guidance.\""]],"faqEyebrow":"Q&A","faqTitle":"Frequently Asked Questions","faqSub":"Clear, concise answers on privacy and everyday use.","faqItems":[["Are PHQ-9 and GAD-7 a medical diagnosis?","No. Both are validated initial screening tools and never replace evaluation by a licensed clinician."],["Are my answers or chats saved on a server?","No. Every tool runs entirely inside your browser without sending data off your device. Preferences and temporary logs live strictly in current-session memory without cookies or persistent browser storage, and clear automatically when you close or reload the page."],["Does this page work offline?","Yes for screening, calming tools, the safety plan and references after your first visit. The AI assistant needs an internet connection."],["When should I call 937, 920033360 or 1919, and when 997, 999 or 911?","• 997: ambulance and medical emergencies.\n• 999: immediate danger (police).\n• 911: unified emergency number in Riyadh, Makkah, Madinah and Eastern regions only; in Asir and other regions call 997 or 999.\n• 937: free medical and mental-health guidance, 24/7.\n• 920033360: psychological counseling from the National Center for Mental Health Promotion, limited hours.\n• 1919: confidential domestic violence reports, 24/7."],["How do I clear my session data?","Tap the Clear buttons inside each tool at any time, or close/reload the page to automatically clear all in-memory session state."]],"scCopySum":"Copy text summary","scCopiedSum":"Copied","scPrintSum":"Print summary","printFallbackMsg":"Printing is not available in this browser. Save the report as an image or share it instead.","trendTitle":"Your trend during this session","trendNeed":"Save at least 2 check-ins in this session to view your trend chart.","trendMood":"Mood PHQ-9","trendAnx":"Anxiety GAD-7","grExtraTabs":{"unhook":"Unhooking Sheet","sleep":"Sleep Routine"},"pausedTab":"Timer paused automatically when tab became hidden.","unhookTitle":"Thought Unhooking Worksheet","unhookSub":"Three gentle steps to loosen the grip of heavy thoughts, kept in session memory only.","unhookThought":"1. What heavy thought keeps repeating?","unhookThoughtPh":"e.g., I cannot handle this pressure…","unhookPrefix":"Gentle step-back: \"I notice I am having the thought that: ","unhookBody":"2. Where do you feel it in your body?","unhookBodyPh":"e.g., tight shoulders, shallow breath…","unhookAct":"3. One small values-based step:","unhookActPh":"e.g., drink water, 5-minute walk…","sleepTitle":"Evening Sleep Wind-Down Routine","sleepSub":"Simple sleep-hygiene steps to quiet racing thoughts before bed.","sleepProg":"Completed","sleepPark":"Worry parking note for tomorrow (optional)","sleepParkPh":"Park one thought here so it stays off your pillow…","sleepItems":[["dim","Dim lights and screens 30 minutes before bed","Lower brightness and skip stressful news."],["caff","Pause caffeine several hours before sleep","Coffee, tea, and energy drinks can delay rest."],["breath","Do 3 slow 4-4-6 breathing cycles","Longer exhales help calm your nervous system."],["park","Park tomorrow's tasks on paper","Write one or two items here so your mind can let go."],["temp","Keep the room cool and quiet","Gentle airflow helps reduce nighttime restlessness."]],"srcSearchPh":"Search references (English / Arabic)…","srcCount":"Results","srcEmpty":"No references match your search.","srcReset":"Reset search","tblScore":"Score","tblLvl":"Level","tblGuide":"Guidance","phqBandTitle":"Mood Scale Thresholds (PHQ-9)","phqBandSub":"Guides depressive symptom severity over the past 2 weeks (0–27).","gadBandTitle":"Anxiety Scale Thresholds (GAD-7)","gadBandSub":"Guides anxiety symptom severity over the past 2 weeks (0–21).","phqBands":[["0–4","minimal","Steady indicators — keep healthy habits."],["5–9","mild","Self-help, calming tools, gentle monitoring."],["10–14","moderate","Consider speaking with a clinician or 937."],["15–19","moderately_severe","Professional evaluation is recommended."],["20–27","severe","Seek immediate specialist help: call 997, 999 or 937."]],"gadBands":[["0–4","minimal","Minimal everyday anxiety."],["5–9","mild","Paced breathing, grounding, steady sleep."],["10–14","moderate","Specialist consultation or 937 is helpful."],["15–21","severe","Seek prompt professional or immediate support."]],"emergencyTitle":"Immediate Help Lines","emergencySub":"For immediate danger or urgent 24/7 support, dial directly or copy the number:","emergencyCall":"Call now","emergencyCards":[{"icon":"ambulance","title":"Ambulance — Saudi Red Crescent","role":"24/7 medical emergencies and critical response","num":"997"},{"icon":"shieldAlert","title":"Security Patrols (Police)","role":"Immediate security dispatch for urgent safety emergencies","num":"999"},{"icon":"shieldAlert","title":"Unified Emergency","role":"Riyadh, Makkah, Madinah and Eastern only. In Asir and other regions call 997 or 999","num":"911"},{"icon":"heartPulse","title":"Ministry of Health Call Center","role":"Medical consultations and reports, 24/7","num":"937"},{"icon":"shield","title":"Domestic Violence Reports — HRSD","role":"Confidential 24/7 reporting and protection support","num":"1919"},{"icon":"heartPulse","title":"Mental Health Counseling","role":"National Center for Mental Health Promotion — working hours only, not for emergencies","num":"920033360"}],"contacts":[["Ambulance","997"],["Police","999"],["Health 937","937"],["Abuse 1919","1919"],["Unified (some regions)","911"]],"copy":"Copy","copied":"Copied","copyFail":"Copy unavailable — select and copy manually.","ftCopy":"All rights reserved © 2026 SANAD سند | Confidential Psychological First Aid","ftCredit":"Developed by: Eng. Naif Hassan Al Sakran","backToTop":"Back to Top","legalTitle":"Privacy & Terms of Use","legalIntro":"These notices explain the privacy policy and terms of use for SANAD | سند. They also clarify how temporary session preferences are handled for a safe, reliable experience.","legalBtns":{"privacy":"Privacy Policy","terms":"Terms of Use","storage":"Local Storage Notice"},"legal":{"privacy":["Privacy Policy",["SANAD | سند never asks for your name, email, phone number, national ID, or medical record number.","Every tool runs directly inside your browser without sending screening answers, safety plans, or chats to external servers. External navigation occurs only when you intentionally click a phone link or a cited scientific reference."]],"terms":["Terms of Use",["SANAD | سند is an orientation service for psychological first aid and is not a medical diagnosis or replacement for professional care.","In immediate danger call Police (999); for medical emergencies call Ambulance (997); for consultations call Health (937); for domestic violence reports, call 1919; for psychological counseling, 920033360; 911 works in Riyadh, Makkah, Madinah and Eastern regions."]],"storage":["Local Storage Notice",["SANAD | سند does not use cookies or persistent browser storage, to protect visitor privacy.","Browsing preferences and entries (language, search, filters, screening logs, and safety plan drafts) are held strictly in current-session memory and clear automatically when you close or reload the page."]]},"report":{"open":"My report: save & share","title":"Initial screening report","mood":"Mood","anxiety":"Anxiety","same":"Unchanged since your previous check","up":"{n} higher than your previous check","down":"{n} lower than your previous check","nameLabel":"Name","nameOptional":"Name (optional)","noteOptional":"Notes for the specialist (optional)","noteTitle":"My notes","includeAnswers":"Include my answer to each question","answersTitle":"My answers for the past two weeks","helpTitle":"Help lines","safety":"Your answers suggest you should reach out urgently. Do not stay alone; call a help line now.","disclaimer":"This is an initial screening for guidance, not a medical diagnosis. Share it with a specialist for assessment.","privacy":"The report is created on your device only and is not sent to us. Once you save or share it, take care who can see it.","saveImage":"Save as image","share":"Share","print":"Print or PDF","close":"Close","failed":"Could not create the image. Use print instead."},"ai":{"sub":"AI · First-aid support","welcome":"Welcome. I am an AI assistant, not a human specialist, and I can make mistakes. Tell me how you feel.","consent":"To answer you with AI, your messages in this chat are sent over the internet to an external AI service (Cloudflare) that may process them outside Saudi Arabia, and may include information about your mental health. Do not type your name, ID, or anything that identifies you. By agreeing you confirm you are 18 or older.","yes":"I agree","no":"No, thanks","declined":"Understood, nothing will be sent. I will answer from this page's content only.","thinking":"Typing…","error":"The AI assistant is unavailable right now. Try again shortly; if you are in danger call 997 or 999.","trust":"This site does not save chats","privacy":"Screening and calming tools run on your device. With your consent, the AI assistant sends your messages to Cloudflare's AI service to answer you; they may be processed outside Saudi Arabia. This site does not save the chat; the provider handles it under its own policy."}}};
+      var UI = {"ar":{"dir":"rtl","brand":"سند","brandBarDesc":"مساحة سرّية للدعم النفسي الأولي","title":"سند | SANAD | مساحة سرّية للدعم النفسي الأولي","skip":"الانتقال إلى المحتوى الرئيسي","langSwitch":"EN","navLabel":"التنقل السريع بين الأقسام","menuOpen":"القائمة","menuClose":"إغلاق القائمة","themeDark":"ليلي","themeLight":"نهاري","themeToDark":"تفعيل الوضع الليلي","themeToLight":"تفعيل الوضع النهاري","nav":{"home":"الرئيسية","screening":"الفحص","grounding":"التهدئة","sources":"المرجعيات","faq":"أسئلة وأجوبة"},"offline":"انقطع الاتصال بالإنترنت. تعمل صفحة سند مع الإنترنت فقط. للمساعدة العاجلة اتصل من هاتفك:","kicker":"سرّي · مجاني · مبني على أدلة علمية موثوقة","heroTitle":"مساحة هادئة وسرّية للدعم النفسي الأولي","heroSub":"فحص استرشادي بمقياسَي PHQ-9 وGAD-7، ومساعد إرشادي بضوابط سلامة، وتمارين تهدئة فورية لكل لحظة تحتاج فيها إلى الهدوء.","heroCta":"ابدأ الفحص السرّي الآن","heroCta2":"تمارين التهدئة","trust":["بلا تسجيل أو أسماء","لا تُحفظ المحادثات","أرقام طوارئ فورية","للجوال والحاسب"],"stats":[["16","سؤالاً معيارياً","PHQ-9 وGAD-7 + بند التأثير"],["3 دقائق","مدة الفحص","توجيه فوري على جهازك"],["6","أدوات تهدئة","تنفس، حواس، عضلات، أمان"],["24/7","خطوط المساندة","997 · 999 · 937 · 1919"]],"pillarsH":"أدوات «سند» الأساسية","pillarsS":"مساحة هادئة تجمع لك الفحص الأولي وتمارين التهدئة والإرشاد الموثّق في مكان واحد.","pillars":[{"kind":"screening","icon":"check","title":"فحص استرشادي موثوق","desc":"مقياسا PHQ-9 للمزاج وGAD-7 للقلق مع شريط شدة واضح وتوجيه فوري وهادئ.","bullets":["نتيجة فورية في جلستك","ملخص مجهول الهوية جاهز للنسخ","لا يغادر جهازك أبداً"]},{"kind":"grounding","icon":"wind","title":"تمارين تهدئة فورية","desc":"تنفس ⁦4-4-6⁩، وتأريض الحواس ⁦5-4-3-2-1⁩، وإرخاء العضلات، وروتين المساء، وخطة الأمان.","bullets":["متاحة في أي وقت","مؤقّت هادئ يتوقف تلقائياً","خطة أمان مؤقتة قابلة للنسخ"]},{"kind":"listening","icon":"chat","title":"مساعد بضوابط سلامة","desc":"ينصت إليك بلغة بسيطة وفق إطار WHO، دون تشخيص أو أدوية، ويُبرز الدعم العاجل عند الحاجة.","bullets":["ضوابط أمان واضحة","دون تشخيص أو وصفات دوائية","إبراز فوري لأرقام المساعدة"]}],"journeyH":"كيف يرافقك «سند» في ثلاث خطوات","journeyS":"ثلاث خطوات بسيطة تمنحك وضوحاً وهدوءاً دون عناء.","journey":[["01","check","قيّم مؤشراتك بسرّية","أجب عن 16 سؤالاً قصيراً حول آخر أسبوعين دون اسمك أو بريدك."],["02","pulse","افهم الخطوة المناسبة","تعرّف على مستوى الشدة وحدود المقياسين مع توصيات عملية موثّقة."],["03","wind","هدّئ نفسك أو تواصل","مارس تمارين التهدئة الفورية أو تواصل مع مركز الصحة 937 متى احتجت."]],"privacyInputWarn":"تنبيه خصوصية: لا تدخل رقم الهوية الوطنية أو رقم الملف الطبي أو أي بيانات شخصية تعريفية في هذه الحقول.","scTitle":"فحص أولي سرّي للمزاج والقلق","scIntro":"يعتمد على مقياسَي PHQ-9 وGAD-7 مع بند اختياري للأثر اليومي، ويجري كاملاً على جهازك دون إرسال أي بيانات.","scDisc":"أداة توجيه أولية لا تُغني عن التشخيص الطبي لدى طبيب أو أخصائي مرخّص، ولا تتطلب أي بيانات شخصية.","scStart":"ابدأ الفحص الآن","scPrev":"رجوع","scSkip":"تخطّي وإظهار النتيجة","scRestart":"إعادة الفحص","scSave":"حفظ في الجلسة الحالية","scSaved":"حُفظ للجلسة","scClear":"مسح السجل","scHist":"نتائج الجلسة الحالية (تُمسح عند إغلاق الصفحة):","scFuncQ":"سؤال إضافي (اختياري): ما مدى صعوبة قيامك بعملك أو مهامك اليومية بسبب هذه الصعوبات؟","phqLead":"خلال الأسبوعين الماضيين، كم مرة أزعجك:","gadLead":"خلال الأسبوعين الماضيين، كم مرة عانيت من:","opts":["أبداً","عدة أيام","أكثر من نصف الأيام","تقريباً كل يوم"],"funcOpts":["غير صعب إطلاقاً","صعب بعض الشيء","صعب جداً","صعب للغاية"],"phq9":["قلة الاهتمام أو المتعة في فعل الأشياء","الشعور بالإحباط أو الحزن أو اليأس","صعوبة في النوم أو النوم أكثر من اللازم","الشعور بالتعب أو قلة الطاقة","ضعف الشهية أو الإفراط في الأكل","الشعور بسوء تجاه نفسك أو أنك فاشل أو خذلت نفسك أو أسرتك","صعوبة في التركيز على الأشياء","بطء ملحوظ في الحركة أو الكلام، أو العكس: توتر وحركة زائدة","أفكار بأنك ستكون أفضل حالاً لو لم تكن موجوداً، أو أفكار بإيذاء نفسك"],"gad7":["الشعور بالعصبية أو القلق أو التوتر","عدم القدرة على إيقاف القلق أو السيطرة عليه","القلق الزائد بشأن أمور مختلفة","صعوبة في الاسترخاء","التململ لدرجة صعوبة الجلوس بهدوء","الانزعاج أو العصبية بسهولة","الخوف من أن شيئاً سيئاً قد يحدث"],"sev":{"minimal":"خفيف جداً","mild":"خفيف","moderate":"متوسط","moderately_severe":"متوسط إلى شديد","severe":"شديد"},"routes":{"wellbeing":{"t":"مؤشراتك الحالية مطمئنة:","s":"لا تظهر إجاباتك علامات ضغط مرتفعة خلال الأسبوعين الماضيين.","tips":["نوم منتظم وحركة يومية خفيفة","وقت للتواصل مع من تحب","عُد للفحص إذا تغيّر شعورك"]},"self_help":{"t":"علامات ضغط خفيفة:","s":"هذا شائع، وغالباً تساعد خطوات بسيطة. جرّب ما يلي:","tips":["تمرين تنفس بطيء (⁦4-4-6⁩) لخمس دقائق","تنظيم النوم وتقليل الكافيين مساءً","الحديث مع شخص تثق به","تدوين ما يشغل بالك في ورقة فكّ الارتباط"]},"see_specialist":{"t":"ننصحك بالتحدث مع مختص:","s":"إجاباتك تشير إلى أن الدعم المتخصص قد يفيدك. طلب المساعدة خطوة قوة.","tips":["احجز موعداً مع أخصائي نفسي أو طبيب","اتصل بمركز الصحة الموحد 937 للتوجيه","شارك شخصاً قريباً منك بما تمرّ به"]},"urgent":{"t":"سلامتك تهمّنا الآن:","s":"إجاباتك تشير إلى أنك تمرّ بوقت صعب جداً. لا تبقَ وحدك — تواصل الآن مع جهة مساعدة.","tips":["أخبر شخصاً قريباً منك أن يبقى معك","ابتعد عن أي شيء قد تؤذي به نفسك","اتصل بالأرقام الظاهرة أعلاه فوراً (997 · 999 · 937 · 1919، أو 911 حيث يتوفر)"]}},"grTitle":"حقيبة التهدئة الفورية","grSub":"أدوات عملية هادئة تبدأ بها في أي لحظة.","grTabs":{"breath":"التنفس","sensory":"تأريض ⁦5-4-3-2-1⁩","pmr":"إرخاء العضلات","safety":"خطة الأمان"},"breathReady":"جاهز للبدء","breathStart":"ابدأ","breathPause":"إيقاف","breathReset":"إعادة","breathPhases":["شهيق هادئ","ثبّت النفس","زفير بطيء"],"breathCyclesLbl":"الدورات المكتملة:","senses":[[5,"أشياء تراها","لاحظ خمسة تفاصيل واضحة أمامك."],[4,"أشياء تلمسها","لاحظ أربعة ملامس قريبة منك."],[3,"أصوات تسمعها","أصغِ لثلاثة أصوات خفيفة في المكان."],[2,"روائح تميّزها","انتبه لرائحتين في الهواء المحيط."],[1,"مذاق أو رشفة ماء","تذكّر أنك هنا والآن بأمان."]],"pmrGroups":[["اليدان والساعدان","اقبض كفّيك بلطف دون ألم.","افتح يديك ببطء ودع أصابعك تسترخي."],["الكتفان","ارفع كتفيك برفق نحو أذنيك.","أسقط كتفيك مع زفير طويل."],["الجبهة والفك","اعقد حاجبيك برفق دون ضغط على الأسنان.","أرخِ الجبهة والفك تماماً."],["البطن والصدر","خذ نفساً عميقاً وشدّ البطن بلطف.","أطلق الزفير ببطء ودع البطن يلين."],["الساقان والقدمان","اضغط قدميك برفق على الأرض.","أرخِ ساقيك واشعر بثقلهما المريح."]],"pmrTense":"شدّ لطيف","pmrRelease":"إرخاء كامل","spTitle":"خطة الأمان الشخصية (في ذاكرة الجلسة فقط):","spFields":[["warningSigns","1. علامات الإنذار المبكرة","مثال: اضطراب النوم، العزلة…"],["copingStrategies","2. خطوات تهدئة ذاتية","مثال: التنفس ⁦4-4-6⁩، المشي الهادئ…"],["safePlaces","3. أماكن آمنة ومريحة","مثال: غرفة الجلوس، حديقة قريبة…"],["trustedContacts","4. أشخاص موثوقون (اختياري)","تبقى مؤقتاً في جلستك فقط"],["environmentSafety","5. خطوة لجعل محيطي أكثر أماناً","مثال: وجود شخص قريب معي…"]],"spSave":"حفظ في الجلسة","spSaved":"حُفظ للجلسة","spCopyPlan":"نسخ خطة الأمان كنص","spClear":"مسح","errUnhookEmpty":"اكتب فكرة أو إحساساً جسدياً أو خطوة واحدة على الأقل قبل الحفظ.","errSleepEmpty":"اختر خطوة واحدة أو اكتب ملاحظة قبل الحفظ.","errPlanEmpty":"املأ حقلاً واحداً على الأقل من خطة الأمان قبل الحفظ.","srcTitle":"المرجعيات والدليل المفهرس","srcSub":"جميع بنود الفحص وتمارين التهدئة وضوابط المساعد تستند إلى مراجع علمية منشورة.","chatName":"المساعد الذكي","chatSub":"دعم أولي · من محتوى الصفحة","chatScopeNote":"دعم أولي فقط — لا يغني عن المختص.","chatWelcome":"حيّاك الله. أسمعك بسرّية وهدوء، دون تشخيص أو أدوية. حدّثني عن شعورك، أو اسأل عن القلق والنوم والاكتئاب والعلاج النفسي وأين تجد الدعم.","chatPh":"اكتب ما تشعر به…","chatSend":"إرسال","chatClose":"إغلاق","scopeTitle":"نطاق البحث:","clearChat":"مسح المحادثة","chatStarters":["تهدئة الآن","شرح الفحص","أرقام المساعدة"],"moodTitle":"كيف تشعر في هذه اللحظة؟","moodEyebrow":"تأمل يومي سريع · في ذاكرة الجلسة الحالية فقط","moodSub":"اختر أقرب حالة تصف شعورك الآن لتظهر لك خطوة لطيفة ومناسبة دون إرسال أي بيانات.","moodPh":"ملاحظة قصيرة اختيارية لنفسك…","moodSave":"تسجيل اللحظة للجلسة","moodSaved":"تم التسجيل","moodClear":"مسح السجل","moodRecent":"آخر حالاتك في هذه الجلسة:","moods":[["calm","sun","هادئ ومطمئن","جميل أن تشعر بهذا التوازن. حافظ على روتينك المريح ويمكنك العودة لأي أداة متى رغبت.","تصفّح التهدئة","grounding"],["steady","smile","مستقر نوعاً ما","دقيقة من التنفس الهادئ تساعد على تثبيت هذا التوازن طوال يومك.","افتح التنفس","grounding"],["tired","moon","متعب أو مرهق","الإرهاق إشارة تستحق الاستراحة. خفّف الوتيرة وجرّب روتين المساء أو إرخاء العضلات.","افتح روتين المساء","sleep"],["tense","zap","متوتر أو قلق","عندما يرتفع التوتر يساعد الزفير البطيء (⁦4-4-6⁩) على تهدئة الجسد خلال دقائق.","ابدأ التنفس ⁦4-4-6⁩","grounding"],["low","rain","مثقل أو حزين","لا بأس إن كان اليوم ثقيلاً. يمكنك إجراء الفحص الأولي السرّي أو التحدث مع المساعد.","ابدأ الفحص الأولي","screening"]],"supTitle":"كيف تساند شخصاً يمرّ بضيق نفسي؟","supSub":"تنقّل بين المبادئ الثلاثة (WHO PFA) لمعرفة ما يساعد وما يُفضّل تجنّبه.","supHelps":"ما يساعد فعلاً:","supAvoid":"ما يُفضّل تجنّبه:","supCopy":"نسخ العبارة","supTabs":[["look","eye","1. انظر (السلامة)","انتبه أولاً لسلامة الشخص ومحيطه قبل أي حديث مطوّل.",["تأكد أنه في مكان هادئ وآمن","لاحظ علامات الإرهاق الشديد دون استعجال","اجعل 997 و999 و937 و920033360 و1919 في متناولك (و911 حيث يتوفر)"],["إهمال إشارات الخطر","الضغط عليه ليتحدث أمام الآخرين","التقليل من مشاعره"],"«أنا معك الآن في مكان هادئ. سلامتك أهم شيء، ولا داعي للعجلة في الكلام.»"],["listen","chat","2. استمع (التعاطف)","الإنصات الهادئ دون مقاطعة يخفّف الشعور بالوحدة.",["أنصت بإصغاء صادق ودون تشتيت","اعترف بصعوبة ما يشعر به","اسأله بلطف ما يحتاجه الآن"],["قول «أنت تبالغ»","تقديم مواعظ أو تشخيصات طبية","إجباره على تذكّر تفاصيل مؤلمة"],"«أفهم أن هذا الموقف ثقيل عليك فعلاً. أنا هنا لأسمعك وقتما تكون مستعداً.»"],["link","shield","3. وجّه (للدعم)","ساعده على الوصول لخطوة عملية أو جهة دعم موثوقة.",["اعرض تجربة تمرين تنفس هادئ معاً","اقترح الاتصال بمركز الصحة 937","احترم وتيرته واستقلالية قراره"],["إعطاء وعود غير مؤكدة","التوصية بأدوية أو تغيير جرعات","تركه وحده عند وجود خطر مباشر"],"«يمكننا معاً تجربة تمرين تنفس قصير، أو الاتصال بمركز الصحة 937 مجاناً.»"]],"faqEyebrow":"أسئلة وأجوبة","faqTitle":"أسئلة وأجوبة","faqSub":"إجابات واضحة ومختصرة حول الخصوصية وآلية الاستخدام.","faqItems":[["هل يُعدّ فحصا PHQ-9 وGAD-7 تشخيصاً طبياً؟","لا. المقياسان أداتان استرشاديتان أوليتان فقط، ولا تغنيان عن التقييم المهني لدى طبيب أو أخصائي مرخّص."],["هل تُحفظ إجاباتي أو محادثاتي؟","تعمل جميع الأدوات داخل متصفحك مباشرة دون إرسال أي بيانات إلى خارج جهازك، وتُدار التفضيلات والسجلات مؤقتاً في ذاكرة الجلسة الحالية فقط دون استخدام تخزين دائم أو ملفات تعريف ارتباط، وتُمسح تلقائياً عند إغلاق الصفحة أو إعادة تحميلها. الاستثناء الوحيد: إذا اخترت بنفسك حفظ تقدّمك في برنامج الـ14 يوماً، تُحفظ أرقام الأيام المكتملة فقط على جهازك، وتستطيع مسحها في أي وقت."],["هل تحتاج الصفحة إلى إنترنت؟","نعم، تعمل الصفحة مع اتصال بالإنترنت. أما أرقام الطوارئ فتتصل بها من هاتفك مباشرة."],["متى أتصل بـ 937 أو 920033360 أو 1919، ومتى أتصل بـ 997 أو 999 أو 911؟","• 997: الإسعاف والطوارئ الطبية.\n• 999: الخطر المباشر (الدوريات الأمنية).\n• 911: الطوارئ الموحد في الرياض ومكة المكرمة والمدينة المنورة والشرقية فقط؛ وفي عسير وبقية المناطق اتصل بـ 997 أو 999.\n• 937: استشارات طبية ونفسية، مجاناً على مدار الساعة.\n• 920033360: استشارات نفسية من المركز الوطني لتعزيز الصحة النفسية، في ساعات عمل محددة.\n• 1919: بلاغات العنف الأسري بسرية، على مدار الساعة."],["كيف أحذف بياناتي المؤقتة أثناء الجلسة؟","اضغط أزرار «مسح السجل» و«مسح» و«مسح المحادثة» داخل كل أداة في أي لحظة، أو أغلق الصفحة وأعد تحميلها لتُمسح تلقائياً من ذاكرة الجلسة."]],"scCopySum":"نسخ ملخص نصي","scCopiedSum":"تم النسخ","scPrintSum":"طباعة الملخص","printFallbackMsg":"تعذّرت الطباعة في هذا المتصفح. احفظ التقرير صورةً أو شاركه بدلاً من ذلك.","trendTitle":"تغيّر مؤشراتك خلال الجلسة","trendNeed":"سجّل نتيجتين على الأقل ليظهر لك مسار المقارنة الزمني.","trendMood":"المزاج PHQ-9","trendAnx":"القلق GAD-7","grExtraTabs":{"unhook":"فكّ الارتباط","sleep":"روتين المساء"},"pausedTab":"تم إيقاف المؤقت تلقائياً عند مغادرة التبويب.","unhookTitle":"ورقة فكّ الارتباط بالأفكار","unhookSub":"خطوات لطيفة لتخفيف قبضة الأفكار المرهقة، وتبقى مؤقتاً في جلستك فقط.","unhookThought":"1. ما الفكرة الثقيلة التي تتكرر الآن؟","unhookThoughtPh":"مثال: لن أتمكن من تجاوز هذا الضغط…","unhookPrefix":"إعادة صياغة هادئة: «ألاحظ أن لديّ فكرة تقول إن: ","unhookBody":"2. أين تشعر بها في جسدك الآن؟","unhookBodyPh":"مثال: شد في الكتفين، ضيق خفيف…","unhookAct":"3. خطوة صغيرة لطيفة تنسجم مع قيمك:","unhookActPh":"مثال: شرب ماء، مشي 5 دقائق…","sleepTitle":"روتين تهدئة المساء قبل النوم","sleepSub":"خطوات بسيطة لتقليل الترقّب الذهني قبل النوم.","sleepProg":"المكتمل","sleepPark":"دفتر ركن القلق للغد (اختياري)","sleepParkPh":"اكتب فكرة تشغل بالك لتركنها خارج السرير…","sleepItems":[["dim","خفّض الإضاءة والشاشات قبل النوم بـ 30 دقيقة","قلّل السطوع وتجنّب الأخبار أو النقاشات المرهقة."],["caff","توقف عن المنبهات قبل النوم بعدة ساعات","القهوة والشاي والمشروبات الغازية قد تزيد الأرق."],["breath","مارس 3 دورات تنفس إيقاعي (⁦4-4-6⁩)","زفير أطول من الشهيق يساعد على تهدئة الجسد."],["park","اركن مهام الغد خارج ذهنك","اكتب فكرة أو مهمتين هنا لتؤجلهما للصباح."],["temp","اجعل الغرفة هادئة ومريحة","التهوية اللطيفة تقلل التململ الليلي."]],"srcSearchPh":"ابحث في المرجعيات (عربي / إنجليزي)…","srcCount":"النتائج","srcEmpty":"لا توجد مرجعيات مطابقة لبحثك.","srcReset":"إعادة ضبط البحث","tblScore":"الدرجة","tblLvl":"المستوى","tblGuide":"التوجيه","phqBandTitle":"جدول درجات مقياس المزاج (PHQ-9)","phqBandSub":"لتقدير شدة أعراض الاكتئاب والمزاج خلال آخر أسبوعين (0–27).","gadBandTitle":"جدول درجات مقياس القلق (GAD-7)","gadBandSub":"لتقدير شدة أعراض القلق والتوتر خلال آخر أسبوعين (0–21).","phqBands":[["0–4","minimal","مؤشرات مطمئنة — استمر على روتينك المتوازن."],["5–9","mild","دعم ذاتي وتمارين تهدئة ومتابعة خفيفة."],["10–14","moderate","يُستحسن التحدث مع مختص أو مركز 937."],["15–19","moderately_severe","توصية واضحة بتقييم مهني قريب."],["20–27","severe","اطلب دعماً متخصصاً فورياً: اتصل بـ 997 أو 999 أو 937."]],"gadBands":[["0–4","minimal","قلق في الحد الأدنى المعتاد."],["5–9","mild","تمارين تنفس وتأريض وتنظيم للنوم."],["10–14","moderate","استشارة مختص أو مركز 937 مفيدة جداً."],["15–21","severe","توصية بتقييم عاجل أو مساندة فورية."]],"emergencyTitle":"أرقام المساعدة الفورية","emergencySub":"في حال وجود خطر مباشر أو حاجة لمساندة عاجلة على مدار الساعة، اتصل مباشرة أو انسخ الرقم:","emergencyCall":"اتصال مباشر","emergencyCards":[{"icon":"ambulance","title":"الإسعاف — الهلال الأحمر السعودي","role":"الطوارئ الطبية ونقل الحالات الحرجة على مدار الساعة","num":"997"},{"icon":"shieldAlert","title":"الدوريات الأمنية","role":"استجابة الشرطة الفورية للحالات الأمنية والطارئة والعاجلة","num":"999"},{"icon":"shieldAlert","title":"الطوارئ الموحد (العمليات الأمنية)","role":"الرياض ومكة والمدينة والشرقية فقط. في عسير وبقية المناطق اتصل 997 أو 999","num":"911"},{"icon":"heartPulse","title":"مركز اتصال وزارة الصحة","role":"استشارات طبية واستقبال البلاغات على مدار الساعة","num":"937"},{"icon":"shield","title":"بلاغات العنف الأسري — وزارة الموارد البشرية","role":"استقبال البلاغات والحماية بسرية تامة على مدار الساعة 24/7","num":"1919"},{"icon":"heartPulse","title":"الاستشارات النفسية","role":"المركز الوطني لتعزيز الصحة النفسية — في أوقات الدوام، ليس للطوارئ","num":"920033360"}],"contacts":[["الإسعاف","997"],["الدوريات","999"],["الصحة 937","937"],["بلاغات العنف","1919"],["الموحّد (مناطق محددة)","911"]],"copy":"نسخ","copied":"تم النسخ","copyFail":"النسخ غير متاح — انسخ النص يدوياً.","ftCopy":"جميع الحقوق محفوظة © 2026 سند SANAD | مساحة سرّية للدعم النفسي الأولي","ftCredit":"تنفيذ: المهندس نايف حسن آل سكران","backToTop":"العودة إلى الأعلى","legalTitle":"الخصوصية وشروط الاستخدام","legalIntro":"توضح هذه الوثائق سياسة حماية الخصوصية وشروط الاستفادة من سند | SANAD. كما تبين آلية إدارة التفضيلات المؤقتة أثناء التصفح لضمان تجربة استخدام آمنة وموثوقة.","legalBtns":{"privacy":"سياسة الخصوصية","terms":"شروط الاستخدام","storage":"إشعار التخزين المحلي"},"legal":{"privacy":["سياسة الخصوصية",["لا يطلب سند | SANAD اسمك أو بريدك الإلكتروني أو رقم هاتفك أو رقم هويتك الوطنية أو ملفك الطبي.","تعمل جميع الأدوات داخل متصفحك مباشرة دون إرسال إجابات الفحص أو خطة الأمان إلى أي خادم خارجي. يقتصر التواصل الخارجي على النقر الاختياري لروابط الاتصال الهاتفي أو المراجع العلمية الموثّقة."]],"terms":["شروط الاستخدام",["يُعد سند | SANAD خدمة توعوية وإرشادية للدعم النفسي الأولي، ولا يمثّل تشخيصاً طبياً أو بديلاً عن تقييم الطبيب أو المختص النفسي المرخّص.","عند وجود خطر مباشر اتصل بالدوريات الأمنية (999)، وللحالات الطبية الطارئة بالإسعاف (997)، وللاستشارات بمركز الصحة (937)، ولبلاغات العنف الأسري بمركز (1919)، وللاستشارات النفسية (920033360)، و(911) في الرياض ومكة والمدينة والشرقية."]],"storage":["إشعار التخزين المحلي",["لا يستخدم سند | SANAD ملفات تعريف الارتباط أو التخزين المحلي الدائم في المتصفح، حفاظاً على خصوصية الزائر.","تُحفظ تفضيلات التصفح والبيانات المدخلة مؤقتاً (مثل اللغة والبحث والفلاتر ونتائج الجلسة وخطة الأمان) في ذاكرة الجلسة الحالية فقط، وتُمسح تلقائياً عند إغلاق الصفحة أو إعادة تحميلها. الاستثناء الوحيد: إذا اخترت بنفسك حفظ تقدّمك في برنامج الـ14 يوماً، تُحفظ أرقام الأيام المكتملة فقط على جهازك، وتستطيع مسحها في أي وقت."]]},"report":{"open":"تقريري: حفظ ومشاركة","title":"تقرير الفحص الأولي","mood":"المزاج","anxiety":"القلق","same":"لم يتغير عن فحصك السابق","up":"أعلى بـ {n} من فحصك السابق","down":"أقل بـ {n} من فحصك السابق","nameLabel":"الاسم","nameOptional":"الاسم (اختياري)","noteOptional":"ملاحظات أحب أن أخبر بها المختص (اختياري)","noteTitle":"ملاحظاتي","includeAnswers":"أضف إجاباتي على كل سؤال","answersTitle":"إجاباتي خلال الأسبوعين الماضيين","helpTitle":"أرقام المساعدة","safety":"ظهر في الإجابات ما يستدعي تواصلاً عاجلاً. لا تبقَ وحدك، واتصل الآن بأحد أرقام المساعدة.","disclaimer":"هذا فحص أولي للتوجيه، وليس تشخيصاً طبياً. اعرضه على مختص لتقييم حالتك.","privacy":"يُنشأ التقرير على جهازك فقط ولا يُرسل إلينا. بعد حفظه أو مشاركته يصبح في عهدتك، فانتبه لمن يطّلع عليه.","saveImage":"حفظ كصورة","share":"مشاركة","print":"طباعة أو PDF","close":"إغلاق","failed":"تعذّر إنشاء الصورة. استخدم الطباعة."},"ai":{"sub":"ذكاء اصطناعي · دعم أولي","welcome":"حيّاك الله. أنا مساعد يعمل بالذكاء الاصطناعي، ولست مختصاً بشرياً، وقد أخطئ. حدّثني عمّا تشعر به.","consent":"لأرد عليك بالذكاء الاصطناعي، تُرسل رسائلك في هذه المحادثة عبر الإنترنت إلى خدمة ذكاء اصطناعي خارجية (Cloudflare) قد تعالجها خارج المملكة، وقد تتضمن معلومات عن صحتك النفسية. لا تكتب اسمك أو هويتك أو أي بيانات تعرّف بك. بموافقتك تقرّ أن عمرك 18 سنة أو أكثر.","yes":"أوافق","no":"لا أوافق","declined":"تمام، لن يُرسل شيء. سأرد عليك من محتوى الصفحة فقط.","thinking":"يكتب…","error":"تعذّر الوصول إلى المساعد الذكي الآن. حاول بعد قليل، وإن كنت في خطر فاتصل بـ 997 أو 999.","trust":"لا يحفظ الموقع محادثتك","privacy":"الفحص وأدوات التهدئة تعمل داخل جهازك. أما المساعد الذكي فيرسل رسائلك، بعد موافقتك، إلى خدمة الذكاء الاصطناعي من Cloudflare للرد عليك، وقد تُعالج خارج المملكة. لا يحفظ الموقع المحادثة، ويخضع تعامل مزود الخدمة معها لسياسته. لعرض طقس أبها يتصل متصفحك بخدمة Open-Meteo، فيصلها عنوان IP كأي موقع تزوره. لا نطلب موقعك."}},"en":{"dir":"ltr","brand":"SANAD","brandBarDesc":"Confidential Psychological First Aid","title":"SANAD | سند | Confidential Psychological First Aid","skip":"Skip to main content","langSwitch":"عربي","navLabel":"Quick section navigation","menuOpen":"Menu","menuClose":"Close menu","themeDark":"Dark","themeLight":"Light","themeToDark":"Switch to dark mode","themeToLight":"Switch to light mode","nav":{"home":"Home","screening":"Screening","grounding":"Calm","sources":"References","faq":"Q&A"},"offline":"You are offline. SANAD works only with an internet connection. For urgent help, call from your phone:","kicker":"Confidential · Free · Evidence-based","heroTitle":"A calm, confidential space for psychological first aid","heroSub":"Validated PHQ-9 & GAD-7 screening, safety-guarded listening grounded in WHO guidelines, and calming tools for any moment.","heroCta":"Start Private Check","heroCta2":"Calming Tools","trust":["No sign-up or names","Chats are not saved","Emergency numbers","Phone and desktop"],"stats":[["16","Standard items","PHQ-9 & GAD-7 + impact"],["3 min","Screening time","Instant on-device guidance"],["6","Calming tools","Breath, senses, PMR, safety"],["24/7","Support lines","997 · 999 · 937 · 1919"]],"pillarsH":"Core SANAD Tools","pillarsS":"Everything you need for private orientation, calm grounding, and trusted references.","pillars":[{"kind":"screening","icon":"check","title":"Trusted Screening","desc":"PHQ-9 mood (9 items + functional impact) and GAD-7 anxiety (7 items) with clear severity bars.","bullets":["Instant in-session result","Copyable anonymous summary","Never leaves your device"]},{"kind":"grounding","icon":"wind","title":"Instant Calming Tools","desc":"4-4-6 breathing, 5-4-3-2-1 sensory grounding, PMR, evening routine, and a session safety plan.","bullets":["Available any time","Auto-pausing paced timer","Copyable private safety plan"]},{"kind":"listening","icon":"chat","title":"Safety-Guarded Assistant","desc":"Simple empathetic listening under WHO PFA without diagnosis or medications.","bullets":["Rule-based safety checks","No diagnosis or prescriptions","Immediate crisis hotline trigger"]}],"journeyH":"How SANAD supports you in three steps","journeyS":"Simple, calm flow without long forms or clutter.","journey":[["01","check","Check in privately","Answer 16 brief items about the last two weeks without your name."],["02","pulse","Understand your next step","Review clinical thresholds and practical recommendations clearly."],["03","wind","Calm or connect","Use grounding tools or call 937 and specialists when needed."]],"privacyInputWarn":"Privacy notice: Do not enter your national ID, medical record number, or personal identifying information in these fields.","scTitle":"Confidential Mood & Anxiety Screening","scIntro":"Uses PHQ-9 (9 items), GAD-7 (7 items), and an optional daily-impact item. Everything runs on your device and no data is sent.","scDisc":"This is an initial guidance tool and does not replace diagnosis by a licensed doctor or specialist. No personal information is requested.","scStart":"Start Screening","scPrev":"Back","scSkip":"Skip & Show Result","scRestart":"Retake","scSave":"Save in session","scSaved":"Saved for session","scClear":"Clear history","scHist":"Current session results (cleared on reload/close):","scFuncQ":"Optional item: How difficult have these problems made it to work, manage home tasks, or get along with others?","phqLead":"Over the last 2 weeks, how often have you been bothered by:","gadLead":"Over the last 2 weeks, how often have you experienced:","opts":["Not at all","Several days","More than half the days","Nearly every day"],"funcOpts":["Not difficult at all","Somewhat difficult","Very difficult","Extremely difficult"],"phq9":["Little interest or pleasure in doing things","Feeling down, depressed, or hopeless","Trouble falling or staying asleep, or sleeping too much","Feeling tired or having little energy","Poor appetite or overeating","Feeling bad about yourself, or that you are a failure or have let yourself or your family down","Trouble concentrating on things","Moving or speaking noticeably slowly, or the opposite: being much more fidgety or restless than usual","Thoughts that you would be better off dead, or of hurting yourself"],"gad7":["Feeling nervous, anxious, or on edge","Not being able to stop or control worrying","Worrying too much about different things","Trouble relaxing","Being so restless that it is hard to sit still","Becoming easily annoyed or irritable","Feeling afraid as if something awful might happen"],"sev":{"minimal":"Minimal","mild":"Mild","moderate":"Moderate","moderately_severe":"Moderately Severe","severe":"Severe"},"routes":{"wellbeing":{"t":"Your indicators look steady","s":"Your answers do not show elevated distress over the past two weeks.","tips":["Keep steady sleep and daily gentle movement","Make time to connect with loved ones","Return to check in anytime your mood shifts"]},"self_help":{"t":"Mild signs of stress","s":"This is common and small steady steps often help:","tips":["Practice 4-4-6 breathing for five minutes","Steady your sleep routine and ease late caffeine","Talk with someone you trust","Use the thought unhooking worksheet"]},"see_specialist":{"t":"Consider speaking with a specialist","s":"Your indicators suggest professional support could help. Reaching out is a sign of strength.","tips":["Schedule a visit with a licensed clinician","Call Health Center 937 for confidential guidance","Share how you feel with a trusted person"]},"urgent":{"t":"Your safety matters right now","s":"Please do not stay alone — reach out for immediate support.","tips":["Ask someone close to stay with you","Move away from anything that could cause harm","Call 997, 999, 937, or 1919 (or 911 where available) right away"]}},"grTitle":"Instant Calming Kit","grSub":"Practical calming tools you can start at any moment.","grTabs":{"breath":"Breathing","sensory":"5-4-3-2-1","pmr":"Muscle Relief","safety":"Safety Plan"},"breathReady":"Ready","breathStart":"Start","breathPause":"Pause","breathReset":"Reset","breathPhases":["Calm Inhale","Hold","Slow Exhale"],"breathCyclesLbl":"Completed cycles:","senses":[[5,"Things you see","Quietly notice five clear details around you."],[4,"Things you touch","Notice four textures close to you."],[3,"Sounds you hear","Listen for three subtle sounds in the room."],[2,"Smells you notice","Take a calm breath and notice two scents."],[1,"Taste or sip of water","Remember that you are here and safe right now."]],"pmrGroups":[["Hands & forearms","Gently clench your fists without pain.","Slowly open your hands and let fingers soften."],["Shoulders","Lift your shoulders softly toward your ears.","Drop them down on a long exhale."],["Forehead & jaw","Furrow softly without clenching teeth.","Release your forehead and jaw completely."],["Abdomen & chest","Inhale and gently tense your core.","Exhale slowly and soften your belly."],["Legs & feet","Press your feet gently into the floor.","Relax your legs and feel their comfortable weight."]],"pmrTense":"Gentle tense","pmrRelease":"Full release","spTitle":"Personal Safety Plan (session memory only)","spFields":[["warningSigns","1. Early warning signs","e.g., disrupted sleep, withdrawal…"],["copingStrategies","2. Self-soothing steps","e.g., 4-4-6 breathing, short walk…"],["safePlaces","3. Calm safe places","e.g., living room, quiet park…"],["trustedContacts","4. Trusted contacts (optional)","Held in current session memory only"],["environmentSafety","5. Making my space safer","e.g., asking someone trusted to stay nearby…"]],"spSave":"Save in session","spSaved":"Saved for session","spCopyPlan":"Copy plan as text","spClear":"Clear","errUnhookEmpty":"Write at least one thought, body sensation, or action before saving.","errSleepEmpty":"Check at least one step or write a note before saving.","errPlanEmpty":"Fill in at least one safety plan field before saving.","srcTitle":"References & Indexed Directory","srcSub":"Every screening item, calming tool, and safety rule relies on published references.","chatName":"Smart Assistant","chatSub":"First aid · Answers from this page","chatScopeNote":"First aid only — not a substitute for care.","chatWelcome":"Welcome. I listen calmly, with no diagnosis or medication. Tell me how you feel, or ask about anxiety, sleep, depression, therapy and where to find support.","chatPh":"Write what you feel…","chatSend":"Send","chatClose":"Close","scopeTitle":"Scope:","clearChat":"Clear chat","chatStarters":["Calm now","PHQ-9 & GAD-7","Help lines"],"moodTitle":"How are you feeling right now?","moodEyebrow":"Quick daily check-in · Current session memory only","moodSub":"Pick the closest state to see one gentle next step. Nothing leaves your device.","moodPh":"Optional short note for yourself…","moodSave":"Log for session","moodSaved":"Logged","moodClear":"Clear log","moodRecent":"Recent logs in this session:","moods":[["calm","sun","Calm & steady","Glad you feel balanced. Keep your supportive routine and return anytime.","Open calming tools","grounding"],["steady","smile","Mostly okay","A minute of slow breathing helps protect this steadiness through your day.","Try breathing","grounding"],["tired","moon","Tired or drained","Fatigue deserves gentle pacing. Try the evening wind-down or short muscle relief.","Open sleep routine","sleep"],["tense","zap","Tense or anxious","A slower exhale (4-4-6) can ease physical tension in just a couple of minutes.","Start 4-4-6 breathing","grounding"],["low","rain","Heavy or low","Hard days happen. Take the anonymous screening or chat calmly with the assistant.","Start screening","screening"]],"supTitle":"How to support someone in distress","supSub":"Switch between the three WHO PFA principles to see what helps and what to avoid.","supHelps":"What helps:","supAvoid":"What to avoid:","supCopy":"Copy phrase","supTabs":[["look","eye","1. Look (Safety)","Check safety and surroundings before long conversations.",["Ensure they are in a quiet, safe spot","Notice signs of severe distress without rushing","Keep 997, 999, 937, 920033360 and 1919 (and 911 where available) ready if risk appears"],["Ignoring warning signs","Pressuring them to talk in front of others","Minimizing their feelings"],"\"I am here with you in a quiet place. Your safety comes first, and there is no rush.\""],["listen","chat","2. Listen (Empathy)","Calm listening without interruption eases isolation.",["Listen attentively without phone distractions","Acknowledge how heavy this feels","Ask gently what they need right now"],["Saying \"you are overreacting\"","Lecturing or diagnosing medically","Forcing painful details"],"\"I hear how heavy this feels for you. I am here to listen whenever you are ready.\""],["link","shield","3. Link (Support)","Connect them to one small step or trusted support line.",["Offer to try a brief breathing cycle together","Suggest calling 937 for guidance","Respect their pace and autonomy"],["Making promises you cannot keep","Recommending medications or doses","Leaving them alone in immediate danger"],"\"We can try a short breathing exercise together, or call 937 for free guidance.\""]],"faqEyebrow":"Q&A","faqTitle":"Frequently Asked Questions","faqSub":"Clear, concise answers on privacy and everyday use.","faqItems":[["Are PHQ-9 and GAD-7 a medical diagnosis?","No. Both are validated initial screening tools and never replace evaluation by a licensed clinician."],["Are my answers or chats saved on a server?","No. Every tool runs entirely inside your browser without sending data off your device. Preferences and temporary logs live strictly in current-session memory without cookies or persistent browser storage, and clear automatically when you close or reload the page. The one exception: if you choose to remember your 14-day program progress, only the numbers of finished days are kept on your device, and you can erase them at any time."],["Does this page need the internet?","Yes, the page works with an internet connection. Emergency numbers are dialled directly from your phone."],["When should I call 937, 920033360 or 1919, and when 997, 999 or 911?","• 997: ambulance and medical emergencies.\n• 999: immediate danger (police).\n• 911: unified emergency number in Riyadh, Makkah, Madinah and Eastern regions only; in Asir and other regions call 997 or 999.\n• 937: free medical and mental-health guidance, 24/7.\n• 920033360: psychological counseling from the National Center for Mental Health Promotion, limited hours.\n• 1919: confidential domestic violence reports, 24/7."],["How do I clear my session data?","Tap the Clear buttons inside each tool at any time, or close/reload the page to automatically clear all in-memory session state."]],"scCopySum":"Copy text summary","scCopiedSum":"Copied","scPrintSum":"Print summary","printFallbackMsg":"Printing is not available in this browser. Save the report as an image or share it instead.","trendTitle":"Your trend during this session","trendNeed":"Save at least 2 check-ins in this session to view your trend chart.","trendMood":"Mood PHQ-9","trendAnx":"Anxiety GAD-7","grExtraTabs":{"unhook":"Unhooking Sheet","sleep":"Sleep Routine"},"pausedTab":"Timer paused automatically when tab became hidden.","unhookTitle":"Thought Unhooking Worksheet","unhookSub":"Three gentle steps to loosen the grip of heavy thoughts, kept in session memory only.","unhookThought":"1. What heavy thought keeps repeating?","unhookThoughtPh":"e.g., I cannot handle this pressure…","unhookPrefix":"Gentle step-back: \"I notice I am having the thought that: ","unhookBody":"2. Where do you feel it in your body?","unhookBodyPh":"e.g., tight shoulders, shallow breath…","unhookAct":"3. One small values-based step:","unhookActPh":"e.g., drink water, 5-minute walk…","sleepTitle":"Evening Sleep Wind-Down Routine","sleepSub":"Simple sleep-hygiene steps to quiet racing thoughts before bed.","sleepProg":"Completed","sleepPark":"Worry parking note for tomorrow (optional)","sleepParkPh":"Park one thought here so it stays off your pillow…","sleepItems":[["dim","Dim lights and screens 30 minutes before bed","Lower brightness and skip stressful news."],["caff","Pause caffeine several hours before sleep","Coffee, tea, and energy drinks can delay rest."],["breath","Do 3 slow 4-4-6 breathing cycles","Longer exhales help calm your nervous system."],["park","Park tomorrow's tasks on paper","Write one or two items here so your mind can let go."],["temp","Keep the room cool and quiet","Gentle airflow helps reduce nighttime restlessness."]],"srcSearchPh":"Search references (English / Arabic)…","srcCount":"Results","srcEmpty":"No references match your search.","srcReset":"Reset search","tblScore":"Score","tblLvl":"Level","tblGuide":"Guidance","phqBandTitle":"Mood Scale Thresholds (PHQ-9)","phqBandSub":"Guides depressive symptom severity over the past 2 weeks (0–27).","gadBandTitle":"Anxiety Scale Thresholds (GAD-7)","gadBandSub":"Guides anxiety symptom severity over the past 2 weeks (0–21).","phqBands":[["0–4","minimal","Steady indicators — keep healthy habits."],["5–9","mild","Self-help, calming tools, gentle monitoring."],["10–14","moderate","Consider speaking with a clinician or 937."],["15–19","moderately_severe","Professional evaluation is recommended."],["20–27","severe","Seek immediate specialist help: call 997, 999 or 937."]],"gadBands":[["0–4","minimal","Minimal everyday anxiety."],["5–9","mild","Paced breathing, grounding, steady sleep."],["10–14","moderate","Specialist consultation or 937 is helpful."],["15–21","severe","Seek prompt professional or immediate support."]],"emergencyTitle":"Immediate Help Lines","emergencySub":"For immediate danger or urgent 24/7 support, dial directly or copy the number:","emergencyCall":"Call now","emergencyCards":[{"icon":"ambulance","title":"Ambulance — Saudi Red Crescent","role":"24/7 medical emergencies and critical response","num":"997"},{"icon":"shieldAlert","title":"Security Patrols (Police)","role":"Immediate security dispatch for urgent safety emergencies","num":"999"},{"icon":"shieldAlert","title":"Unified Emergency","role":"Riyadh, Makkah, Madinah and Eastern only. In Asir and other regions call 997 or 999","num":"911"},{"icon":"heartPulse","title":"Ministry of Health Call Center","role":"Medical consultations and reports, 24/7","num":"937"},{"icon":"shield","title":"Domestic Violence Reports — HRSD","role":"Confidential 24/7 reporting and protection support","num":"1919"},{"icon":"heartPulse","title":"Mental Health Counseling","role":"National Center for Mental Health Promotion — working hours only, not for emergencies","num":"920033360"}],"contacts":[["Ambulance","997"],["Police","999"],["Health 937","937"],["Abuse 1919","1919"],["Unified (some regions)","911"]],"copy":"Copy","copied":"Copied","copyFail":"Copy unavailable — select and copy manually.","ftCopy":"All rights reserved © 2026 SANAD سند | Confidential Psychological First Aid","ftCredit":"Developed by: Eng. Naif Hassan Al Sakran","backToTop":"Back to Top","legalTitle":"Privacy & Terms of Use","legalIntro":"These notices explain the privacy policy and terms of use for SANAD | سند. They also clarify how temporary session preferences are handled for a safe, reliable experience.","legalBtns":{"privacy":"Privacy Policy","terms":"Terms of Use","storage":"Local Storage Notice"},"legal":{"privacy":["Privacy Policy",["SANAD | سند never asks for your name, email, phone number, national ID, or medical record number.","Every tool runs directly inside your browser without sending screening answers or safety plans to external servers. External navigation occurs only when you intentionally click a phone link or a cited scientific reference."]],"terms":["Terms of Use",["SANAD | سند is an orientation service for psychological first aid and is not a medical diagnosis or replacement for professional care.","In immediate danger call Police (999); for medical emergencies call Ambulance (997); for consultations call Health (937); for domestic violence reports, call 1919; for psychological counseling, 920033360; 911 works in Riyadh, Makkah, Madinah and Eastern regions."]],"storage":["Local Storage Notice",["SANAD | سند does not use cookies or persistent browser storage, to protect visitor privacy.","Browsing preferences and entries (language, search, filters, screening logs, and safety plan drafts) are held strictly in current-session memory and clear automatically when you close or reload the page. The one exception: if you choose to remember your 14-day program progress, only the numbers of finished days are kept on your device, and you can erase them at any time."]]},"report":{"open":"My report: save & share","title":"Initial screening report","mood":"Mood","anxiety":"Anxiety","same":"Unchanged since your previous check","up":"{n} higher than your previous check","down":"{n} lower than your previous check","nameLabel":"Name","nameOptional":"Name (optional)","noteOptional":"Notes for the specialist (optional)","noteTitle":"My notes","includeAnswers":"Include my answer to each question","answersTitle":"My answers for the past two weeks","helpTitle":"Help lines","safety":"Your answers suggest you should reach out urgently. Do not stay alone; call a help line now.","disclaimer":"This is an initial screening for guidance, not a medical diagnosis. Share it with a specialist for assessment.","privacy":"The report is created on your device only and is not sent to us. Once you save or share it, take care who can see it.","saveImage":"Save as image","share":"Share","print":"Print or PDF","close":"Close","failed":"Could not create the image. Use print instead."},"ai":{"sub":"AI · First-aid support","welcome":"Welcome. I am an AI assistant, not a human specialist, and I can make mistakes. Tell me how you feel.","consent":"To answer you with AI, your messages in this chat are sent over the internet to an external AI service (Cloudflare) that may process them outside Saudi Arabia, and may include information about your mental health. Do not type your name, ID, or anything that identifies you. By agreeing you confirm you are 18 or older.","yes":"I agree","no":"No, thanks","declined":"Understood, nothing will be sent. I will answer from this page's content only.","thinking":"Typing…","error":"The AI assistant is unavailable right now. Try again shortly; if you are in danger call 997 or 999.","trust":"This site does not save chats","privacy":"Screening and calming tools run on your device. With your consent, the AI assistant sends your messages to Cloudflare's AI service to answer you; they may be processed outside Saudi Arabia. This site does not save the chat; the provider handles it under its own policy. To show Abha weather, your browser contacts Open-Meteo, which receives your IP address as any website would. Your location is not requested."}}};
 
       /* (3) مخزن البيانات المعتمد APP_DATA (النواة الوحيدة) [تنبيه للمالك - موضع تعديل] */
-      var APP_DATA = {"refs":[{"id":"ref-1","cat":"PHQ-9 / GAD-7","t":"The PHQ-9: Validity of a brief depression severity measure","a":"Kroenke, K., Spitzer, R. L., & Williams, J. B. (2001)","s":"JGIM, 16(9), 606–613","url":"https://doi.org/10.1046/j.1525-1497.2001.016009606.x"},{"id":"ref-2","cat":"PHQ-9 / GAD-7","t":"A brief measure for assessing generalized anxiety disorder: The GAD-7","a":"Spitzer, R. L., Kroenke, K., Williams, J. B., & Löwe, B. (2006)","s":"Arch Intern Med, 166(10), 1092–1097","url":"https://doi.org/10.1001/archinte.166.10.1092"},{"id":"ref-3","cat":"WHO PFA","t":"Psychological First Aid: Guide for Field Workers","a":"World Health Organization (2011)","s":"Look, Listen, Link","url":"https://apps.who.int/iris/handle/10665/44615"},{"id":"ref-4","cat":"Grounding","t":"Doing What Matters in Times of Stress: An Illustrated Guide","a":"World Health Organization (2020)","s":"WHO CC BY-NC-SA 3.0 IGO","url":"https://www.who.int/publications/i/item/9789240003927"},{"id":"ref-5","cat":"PMR","t":"Progressive Relaxation","a":"Jacobson, E. (1938)","s":"University of Chicago Press"},{"id":"ref-6","cat":"Safety Plan","t":"Safety planning intervention: A brief intervention to mitigate suicide risk","a":"Stanley, B., & Brown, G. K. (2012)","s":"Cognitive and Behavioral Practice, 19(2), 256–264"},{"id":"ref-7","cat":"Local Support","t":"Saudi Ministry of Health Call Center 937","a":"24/7 Free Medical & Psychological Support","s":"Saudi Arabia"},{"id":"ref-8","cat":"Local Support","t":"Domestic Violence Reporting Center 1919","a":"24/7 Confidential Protection & Reporting","s":"Saudi Arabia"}],"faqItems":[{"id":"faq-1","qAr":"هل يُعدّ فحصا PHQ-9 وGAD-7 تشخيصاً طبياً؟","aAr":"لا. المقياسان أداتان استرشاديتان أوليتان فقط، ولا تغنيان عن التقييم المهني لدى طبيب أو أخصائي مرخّص.","qEn":"Are PHQ-9 and GAD-7 a medical diagnosis?","aEn":"No. Both are validated initial orientation tools and never replace evaluation by a licensed clinician."},{"id":"faq-2","qAr":"هل تُحفظ إجاباتي أو محادثاتي؟","aAr":"تعمل جميع الأدوات داخل متصفحك مباشرة دون إرسال أي بيانات إلى خارج جهازك، وتُدار التفضيلات والسجلات مؤقتاً في ذاكرة الجلسة الحالية فقط دون استخدام تخزين دائم أو ملفات تعريف ارتباط، وتُمسح تلقائياً عند إغلاق الصفحة أو إعادة تحميلها.","qEn":"Are my answers or chats saved on a server?","aEn":"No. Every tool runs entirely inside your browser without sending data off your device. Preferences and temporary logs live strictly in current-session memory without cookies or persistent browser storage, and clear automatically when you close or reload the page."},{"id":"faq-3","qAr":"هل يعمل الموقع دون إنترنت؟","aAr":"نعم، الفحص وتمارين التنفس والحواس وإرخاء العضلات وورقة فك الارتباط وروتين المساء وخطة الأمان والدليل المفهرس متاحة محلياً.","qEn":"Does this page work offline?","aEn":"Yes. Screening, breathing, sensory grounding, PMR, unhooking worksheet, sleep routine, safety plan, and the indexed directory all work locally."},{"id":"faq-4","qAr":"متى أتصل بـ 937 أو 920033360 أو 1919، ومتى أتصل بـ 997 أو 999 أو 911؟","aAr":"مركز الصحة 937 مجاني 24/7 للاستشارات الطبية والنفسية، ومركز 1919 لبلاغات العنف الأسري بسرية تامة 24/7. أمّا 997 فهو للإسعاف والطوارئ الطبية، و999 للخطر المباشر والدوريات الأمنية. و920033360 للاستشارات النفسية (المركز الوطني لتعزيز الصحة النفسية، وله ساعات عمل محددة). و911 للطوارئ الموحد في الرياض ومكة المكرمة والمدينة المنورة والشرقية فقط، وفي عسير وبقية المناطق اتصل بـ 997 أو 999.","qEn":"When should I call 937, 920033360 or 1919, and when 997, 999 or 911?","aEn":"Line 937 is free 24/7 for medical and mental-health guidance, and 1919 receives confidential domestic violence reports 24/7. Call 997 for ambulance and medical emergencies, and 999 for immediate danger or police emergencies. 920033360 offers psychological counseling (National Center for Mental Health Promotion, limited hours). 911 is the unified emergency number in Riyadh, Makkah, Madinah and Eastern regions only; in Asir and other regions call 997 or 999."},{"id":"faq-5","qAr":"كيف أحذف بياناتي المؤقتة أثناء الجلسة؟","aAr":"اضغط أزرار «مسح السجل» و«مسح» و«مسح المحادثة» داخل كل أداة في أي لحظة، أو أغلق الصفحة وأعد تحميلها لتُمسح تلقائياً من ذاكرة الجلسة.","qEn":"How do I clear my session data?","aEn":"Tap the Clear buttons inside each tool at any time, or close/reload the page to automatically clear all in-memory session state."}]};
+      var APP_DATA = {"refs":[{"id":"ref-1","cat":"PHQ-9 / GAD-7","t":"The PHQ-9: Validity of a brief depression severity measure","a":"Kroenke, K., Spitzer, R. L., & Williams, J. B. (2001)","s":"JGIM, 16(9), 606–613","url":"https://doi.org/10.1046/j.1525-1497.2001.016009606.x"},{"id":"ref-2","cat":"PHQ-9 / GAD-7","t":"A brief measure for assessing generalized anxiety disorder: The GAD-7","a":"Spitzer, R. L., Kroenke, K., Williams, J. B., & Löwe, B. (2006)","s":"Arch Intern Med, 166(10), 1092–1097","url":"https://doi.org/10.1001/archinte.166.10.1092"},{"id":"ref-3","cat":"WHO PFA","t":"Psychological First Aid: Guide for Field Workers","a":"World Health Organization (2011)","s":"Look, Listen, Link","url":"https://apps.who.int/iris/handle/10665/44615"},{"id":"ref-4","cat":"Grounding","t":"Doing What Matters in Times of Stress: An Illustrated Guide","a":"World Health Organization (2020)","s":"WHO CC BY-NC-SA 3.0 IGO","url":"https://www.who.int/publications/i/item/9789240003927"},{"id":"ref-5","cat":"PMR","t":"Progressive Relaxation","a":"Jacobson, E. (1938)","s":"University of Chicago Press"},{"id":"ref-6","cat":"Safety Plan","t":"Safety planning intervention: A brief intervention to mitigate suicide risk","a":"Stanley, B., & Brown, G. K. (2012)","s":"Cognitive and Behavioral Practice, 19(2), 256–264"},{"id":"ref-7","cat":"Local Support","t":"Saudi Ministry of Health Call Center 937","a":"24/7 Free Medical & Psychological Support","s":"Saudi Arabia"},{"id":"ref-8","cat":"Local Support","t":"Domestic Violence Reporting Center 1919","a":"24/7 Confidential Protection & Reporting","s":"Saudi Arabia"}],"faqItems":[{"id":"faq-1","qAr":"هل يُعدّ فحصا PHQ-9 وGAD-7 تشخيصاً طبياً؟","aAr":"لا. المقياسان أداتان استرشاديتان أوليتان فقط، ولا تغنيان عن التقييم المهني لدى طبيب أو أخصائي مرخّص.","qEn":"Are PHQ-9 and GAD-7 a medical diagnosis?","aEn":"No. Both are validated initial orientation tools and never replace evaluation by a licensed clinician."},{"id":"faq-2","qAr":"هل تُحفظ إجاباتي أو محادثاتي؟","aAr":"لا يحفظ الموقع إجاباتك ولا محادثاتك. الفحص وخطة الأمان يعملان داخل متصفحك، أما رسائل المساعد الذكي فتُرسل بعد موافقتك إلى خدمة الذكاء الاصطناعي.","qEn":"Are my answers or chats saved on a server?","aEn":"No. The site does not save answers or chats. Screening and the safety plan run in your browser; assistant messages are sent to the AI service after you consent."},{"id":"faq-3","qAr":"هل تحتاج الصفحة إلى إنترنت؟","aAr":"نعم، تعمل الصفحة مع اتصال بالإنترنت. أما أرقام الطوارئ فتتصل بها من هاتفك مباشرة.","qEn":"Does this page need the internet?","aEn":"Yes, the page works with an internet connection. Emergency numbers are dialled directly from your phone."},{"id":"faq-4","qAr":"متى أتصل بـ 937 أو 920033360 أو 1919، ومتى أتصل بـ 997 أو 999 أو 911؟","aAr":"مركز الصحة 937 مجاني 24/7 للاستشارات الطبية والنفسية، ومركز 1919 لبلاغات العنف الأسري بسرية تامة 24/7. أمّا 997 فهو للإسعاف والطوارئ الطبية، و999 للخطر المباشر والدوريات الأمنية. و920033360 للاستشارات النفسية (المركز الوطني لتعزيز الصحة النفسية، وله ساعات عمل محددة). و911 للطوارئ الموحد في الرياض ومكة المكرمة والمدينة المنورة والشرقية فقط، وفي عسير وبقية المناطق اتصل بـ 997 أو 999.","qEn":"When should I call 937, 920033360 or 1919, and when 997, 999 or 911?","aEn":"Line 937 is free 24/7 for medical and mental-health guidance, and 1919 receives confidential domestic violence reports 24/7. Call 997 for ambulance and medical emergencies, and 999 for immediate danger or police emergencies. 920033360 offers psychological counseling (National Center for Mental Health Promotion, limited hours). 911 is the unified emergency number in Riyadh, Makkah, Madinah and Eastern regions only; in Asir and other regions call 997 or 999."},{"id":"faq-5","qAr":"كيف أحذف بياناتي المؤقتة أثناء الجلسة؟","aAr":"اضغط أزرار «مسح السجل» و«مسح» و«مسح المحادثة» داخل كل أداة في أي لحظة، أو أغلق الصفحة وأعد تحميلها لتُمسح تلقائياً من ذاكرة الجلسة.","qEn":"How do I clear my session data?","aEn":"Tap the Clear buttons inside each tool at any time, or close/reload the page to automatically clear all in-memory session state."}]};
 
       /* (4) مواصفات وقاعدة معرفة المساعد الذكي (KNOWLEDGE_CHUNKS & 36 SUPPORT_TOPICS) */
       var KNOWLEDGE_CHUNKS = [
@@ -1214,13 +1337,13 @@
     keywords: ["خصوصيه", "سري", "سريه", "حفظ", "ملخص", "سجل", "رسم", "مسح", "بيانات", "محلي", "نسخ", "privacy", "save", "summary", "history", "clear"],
     cite: { view: "screening", labelAr: "قسم الفحص", labelEn: "Screening Section" } },
   { id: "grounding-breath", scope: "grounding", titleAr: "التنفس الإيقاعي 4-4-6", titleEn: "Rhythmic 4-4-6 Breathing",
-    ar: "تمرين تهدئة فوري يعمل دون إنترنت: شهيق هادئ 4 ثوانٍ، ثبات 4 ثوانٍ، ثم زفير بطيء 6 ثوانٍ. توقف فوراً إن شعرت بدوار. يُوقف المؤقت تلقائياً عند مغادرة التبويب.",
-    en: "Offline calming timer: calm inhale 4 seconds, hold 4 seconds, slow exhale 6 seconds. Stop if lightheaded. Pauses automatically when tab is hidden.",
+    ar: "تمرين تهدئة فوري: شهيق هادئ 4 ثوانٍ، ثبات 4 ثوانٍ، ثم زفير بطيء 6 ثوانٍ. توقف فوراً إن شعرت بدوار. يُوقف المؤقت تلقائياً عند مغادرة التبويب.",
+    en: "Calming timer: calm inhale 4 seconds, hold 4 seconds, slow exhale 6 seconds. Stop if lightheaded. Pauses automatically when tab is hidden.",
     keywords: ["تنفس", "شهيق", "زفير", "تهديه", "تهدئه", "ضيق", "توتر", "قلق", "مؤقت", "breath", "breathing", "inhale", "exhale", "calm", "timer", "4-4-6"],
     cite: { view: "grounding", subTab: "breath", labelAr: "ابدأ التنفس 4-4-6", labelEn: "Open 4-4-6 Breath" } },
   { id: "grounding-sensory", scope: "grounding", titleAr: "تأريض الحواس 5-4-3-2-1", titleEn: "5-4-3-2-1 Sensory Grounding",
-    ar: "أداة تأريض للعودة للحاضر عبر ملاحظة: 5 أشياء تراها، 4 تلمسها، 3 أصوات تسمعها، رائحتين، ومذاق أو رشفة ماء. متاحة محلياً دون اتصال.",
-    en: "Present-moment grounding using 5 things you see, 4 touch, 3 sounds, 2 scents, and 1 taste or sip of water. Fully available offline.",
+    ar: "أداة تأريض للعودة للحاضر عبر ملاحظة: 5 أشياء تراها، 4 تلمسها، 3 أصوات تسمعها، رائحتين، ومذاق أو رشفة ماء.",
+    en: "Present-moment grounding using 5 things you see, 4 touch, 3 sounds, 2 scents, and 1 taste or sip of water.",
     keywords: ["حواس", "تاريض", "54321", "5-4-3-2-1", "تراها", "تلمسها", "اصوات", "حاضر", "هلع", "sensory", "grounding", "panic", "present"],
     cite: { view: "grounding", subTab: "sensory", labelAr: "تأريض الحواس", labelEn: "Sensory Tool" } },
   { id: "grounding-pmr-unhook", scope: "grounding", titleAr: "إرخاء العضلات (PMR) وفكّ الارتباط", titleEn: "PMR & Thought Unhooking",
@@ -1250,7 +1373,7 @@
     cite: { view: "sources", subTab: "dir", labelAr: "افتح الدليل المفهرس", labelEn: "Open Directory" } },
   { id: "emergency-lines", scope: "emergency", titleAr: "أرقام المساعدة الفورية", titleEn: "Immediate Help Lines",
     ar: "أرقام الطوارئ والمساندة (24/7): الإسعاف 997، الدوريات الأمنية 999، مركز الصحة 937، ومركز 1919 لبلاغات العنف الأسري بسرية تامة، والاستشارات النفسية 920033360 (ساعات محددة). و911 في الرياض ومكة والمدينة والشرقية فقط.",
-    en: "Approved 24/7 support lines: 997 Ambulance, 999 Police, 937 Health Consultation, 1919 Domestic Violence Reporting, and 920033360 psychological counseling (limited hours). 911 works in Riyadh, Makkah, Madinah and Eastern regions only.",
+    en: "Support lines (24/7 unless noted): 997 Ambulance, 999 Police, 937 Health Consultation, 1919 Domestic Violence Reporting, and 920033360 psychological counseling (limited hours). 911 works in Riyadh, Makkah, Madinah and Eastern regions only.",
     keywords: ["طواري", "طوارئ", "اسعاف", "997", "999", "937", "1919", "911", "920033360", "عنف", "اسري", "بلاغ", "اتصال", "رقم", "ارقام", "مساعده", "emergency", "ambulance", "hotline", "call", "violence", "abuse"],
     cite: { view: "emergency", labelAr: "أرقام المساعدة الفورية", labelEn: "Immediate Help Lines" } },
   { id: "emergency-pfa", scope: "emergency", titleAr: "إطار WHO PFA لمساندة الآخرين", titleEn: "WHO PFA Supporter Guide",
@@ -1274,7 +1397,6 @@
         phone: ["M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"],
         copy: ["M9 9h10v10H9Z", "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"],
         ok: ["M20 6L9 17l-5-5"],
-        wifiOff: ["M1 1l22 22", "M16.72 11.06A10.94 10.94 0 0 1 19 12.55", "M5 12.55a10.94 10.94 0 0 1 5.17-2.39", "M10.71 5.05A16 16 0 0 1 22.58 9", "M1.42 9a15.91 15.91 0 0 1 4.7-2.88", "M12 20h.01"],
         eye: ["M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z", "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"],
         pulse: ["M22 12h-4l-3 9L9 3l-3 9H2"],
         clock: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z", "M12 6v6l4 2"],
@@ -1305,6 +1427,10 @@
         ambulance: ["M3 16V7a1 1 0 0 1 1-1h10v10", "M14 9h4l3 4v3h-7", "M5.5 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0", "M15.5 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0", "M8.5 9.5v4", "M6.5 11.5h4"],
         shieldAlert: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z", "M12 8v4", "M12 16h.01"],
         heartPulse: ["M19.5 12.57 12 20l-7.5-7.43A5 5 0 1 1 12 6.5a5 5 0 1 1 7.5 6.07Z", "M7.5 12h2l1.5-2.5 2 5 1.5-2.5h2"],
+        cloud: ["M17.5 19H7a5 5 0 1 1 .9-9.92A6 6 0 0 1 19.4 11.5 3.8 3.8 0 0 1 17.5 19Z"],
+        cloudSun: ["M12 2v2", "M5 5l1.4 1.4", "M2 12h2", "M16.5 7.5A4.5 4.5 0 0 0 8.2 9.6", "M17.5 21H9a4 4 0 1 1 .7-7.94A5 5 0 0 1 19.3 14.6 3.3 3.3 0 0 1 17.5 21Z"],
+        storm: ["M19 16.9A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25", "M13 11l-4 6h6l-4 6"],
+        fog: ["M4 10h13a3 3 0 1 0-3-3", "M3 14h18", "M6 18h12"],
         menu: ["M4 7h16", "M4 12h16", "M4 17h16"]
       };
 
@@ -1495,6 +1621,10 @@
       }
 
       var CRISIS_RX = [
+        /(ما\s*(عندي|لي|في)|مالي|بلا)\s+(اي\s+)?سبب\s+(ل?ا?عيش|للحياه|للعيش)/, /(ودي|ابي|ابغي|ابغا|نفسي)\s+(ان\s+)?ارتاح\s+(للابد|علي\s+طول|من\s+كل\s+شي)/,
+        /(لو|اذا)\s+(اموت|مت)\s+(ارتاح|برتاح|يرتاحون)/, /جرحت\s+(نفسي|يدي\s+عمدا)/, /(انقز|اقفز|انط)\s+من\s+(فوق|السطح|الجسر|البلكونه|العماره)/,
+        /(بروح|بمشي)\s+و?ما\s*(ارجع|راجع)\s+ابد/, /(رب|ربي|الله)\s+(ياخذني|يا\s+خذني)/, /ما\s+(ابي|ابغي|ابغا|ودي)\s+اكمل(?=\s*($|[.!؟?،,]))/,
+        /can.?t\s+go\s+on\s+any\s?more/i, /ending\s+it\s+all/i,
         /(زهقت|مليت|طفشت|كرهت|تعبت)\s+(من\s+)?(الدنيا|العيشه|عيشتي|عمري)/, /(ودي|ابي|ابغي)\s+(ارتاح|افتك)\s+من\s+(الدنيا|حياتي|الحياه)/, /(اهلي|الناس|الكل)\s+(احسن|افضل)\s+(من\s+)?(دوني|بدوني|من\s+غيري)/, /(بانهي|راح\s+انهي|ابي\s+انهي|ودي\s+انهي)\s+(حياتي|عمري)/, /ما\s+(ابي|ابغي|ودي)\s+(اصحي|اكون\s+موجود)/,
         /no\s+point\s+(in\s+)?(living|being\s+alive)/i, /better\s+(off\s+)?without\s+me/i, /(don.?t|do\s+not)\s+want\s+to\s+(wake\s+up|be\s+here\s+any\s*more|be\s+alive|exist)/i, /life\s+(is\s*n.?t|is\s+not)\s+worth/i, /want\s+to\s+disappear\s+forever/i,
         /(تعبت|مليت|طفشت|كرهت)\s+(من\s+)?(حياتي|الحياه)/, /ما\s+(عاد\s+)?(ابي|ابغي|اريد)\s+(اعيش|اكمل\s+حياتي)/, /(ودي|ابي|ابغي|اريد)\s+(ان\s+)?(انهي\s+كل\s+شي|اختفي\s+للابد)/, /(ليتني|ياليتني|يا\s+ليتني)\s+(اموت|مت|ما\s+انولدت)/, /اتمني\s+(ما\s+اصحي|ما\s+اقوم\s+من\s+النوم)/, /(الحياه|حياتي)\s+(ما\s*لها|بلا)\s+(معني|داعي|فايده)/,
@@ -1731,7 +1861,7 @@
         var copyBtn = el("button", { type: "button", class: "hotline-copy", "aria-label": UI[state.lang].copy + " " + num }, [svgIcon("copy", 13), el("span", { text: UI[state.lang].copy })]);
         bindCopyBtn(copyBtn, num, UI[state.lang].copy, UI[state.lang].copied);
         return el("div", { class: "hotline-card" }, [
-          el("a", { href: "tel:" + num, target: "_top", class: "hotline-dial" }, [
+          el("a", { href: "tel:" + num, class: "hotline-dial" }, [
             el("span", { style: "font-size:var(--fs-micro);font-weight:600;", text: label }),
             el("bdi", { class: "num tabular", dir: "ltr", text: num })
           ]),
@@ -1765,7 +1895,7 @@
                 ]),
                 el("bdi", { class: "emergency-num tabular", dir: "ltr", text: c.num }),
                 el("div", { class: "emergency-actions" }, [
-                  el("a", { href: "tel:" + c.num, target: "_top", class: "btn btn-emergency-call" }, [svgIcon("phone", 14), el("span", { text: d.emergencyCall })]),
+                  el("a", { href: "tel:" + c.num, class: "btn btn-emergency-call" }, [svgIcon("phone", 14), el("span", { text: d.emergencyCall })]),
                   copyBtn
                 ])
               ]);
@@ -1774,11 +1904,35 @@
         ]);
       }
 
+      var openFolds = {};
+      function fold(id, title, kids) {
+        var box = el("details", { class: "fold", open: !!openFolds[id] }, [el("summary", { text: title })].concat(kids));
+        box.addEventListener("toggle", function () { openFolds[id] = box.open; });
+        return box;
+      }
+
+      /* بداية مبسطة: سؤال واحد وأربعة أزرار كبيرة */
+      function startSection() {
+        var en = state.lang === "en";
+        var card = function (icon, title, sub, go) {
+          return el("button", { type: "button", class: "start-card", onClick: go }, [el("span", { class: "start-art" }, svgIcon(icon, 40)), el("strong", { text: title }), el("small", { text: sub })]);
+        };
+        return el("section", { class: "container start" }, [
+          el("h1", { class: "start-title", text: en ? "How can I help you now?" : "كيف أقدر أساعدك الآن؟" }),
+          el("p", { class: "start-sub", text: en ? "Free. Pick the one that suits you." : "مجاني. اضغط على ما يناسبك." }),
+          el("div", { class: "start-grid" }, [
+            card("wind", en ? "Calm me now" : "أبغى أهدأ الآن", en ? "Breathe with a moving circle" : "تنفّس مع دائرة تتحرك", function () { navigateToSection("grounding", "breath"); }),
+            card("moon", en ? "14-day program" : "برنامج ١٤ يوماً", prog.done.length ? (prog.done.length === 14 ? (en ? "Completed. Well done" : "أكملته، أحسنت") : (en ? "Continue: day " + (progNext() + 1) : "أكمل: اليوم " + (progNext() + 1))) : (en ? "A few minutes a day for calm and sleep" : "دقائق يومياً للهدوء والنوم"), function () { navigateToSection("grounding", "program"); }),
+            card("check", en ? "Check how I am" : "أفحص حالتي", en ? "Short questions, private result" : "أسئلة قصيرة ونتيجة خاصة بك", function () { navigateToSection("screening"); }),
+            card("note", en ? "I want to talk" : "أبغى أتكلم", en ? "Write to the assistant" : "اكتب للمساعد وش تحس", function () { state.drawerOpen = true; renderDrawer(); })
+          ]),
+          el("p", { class: "start-urgent" }, [el("span", { text: en ? "In danger now? Call" : "في خطر الآن؟ اتصل" }), el("a", { href: "tel:997" }, el("bdi", { dir: "ltr", text: "997" })), el("a", { href: "tel:937" }, el("bdi", { dir: "ltr", text: "937" }))])
+        ]);
+      }
+
       function renderHome(main) {
         var d = UI[state.lang];
         var arr = state.lang === "ar" ? "arrowL" : "arrowR";
-        var trustIcons = ["userOk", "lock", "phone", "wifiOff"];
-        var statIcons = ["check", "clock", "wind", "phone"];
 
         var activeMood = null;
         d.moods.forEach(function (m) { if (m[0] === state.selMood) activeMood = m; });
@@ -1826,67 +1980,10 @@
         bindCopyBtn(copyPhBtn, activeSup[6], d.supCopy, d.copied);
 
         main.replaceChildren(
-          el("section", { class: "hero-band" }, [
-            el("div", { class: "container hero-grid" }, [
-              el("div", { class: "hero-copy" }, [
-                el("p", { class: "kicker" }, [svgIcon("shield", 16), el("span", { text: d.kicker })]),
-                el("h1", { class: "hero-title", text: d.heroTitle }),
-                el("p", { class: "hero-sub", text: d.heroSub }),
-                el("div", { class: "cta-row" }, [
-                  el("button", { type: "button", class: "btn btn-primary btn-lg", onClick: function () { navigateToSection("screening"); } }, [svgIcon("check", 16), el("span", { text: d.heroCta })]),
-                  el("button", { type: "button", class: "btn btn-outline btn-lg", onClick: function () { navigateToSection("grounding"); } }, [svgIcon("wind", 16), el("span", { text: d.heroCta2 })])
-                ]),
-                el("ul", { class: "trust-list" }, d.trust.map(function (lb, i) {
-                  return el("li", { class: "trust-item" }, [el("span", { class: "trust-ico" }, svgIcon(trustIcons[i], 16)), el("span", { text: lb })]);
-                }))
-              ]),
-              el("div", { class: "hero-art", role: "img", "aria-label": APP_CONFIG.projectNameAr }, [
-                el("div", { class: "hero-logo-stage" }, [
-                  brandMark(92),
-                  el("div", { class: "hero-logo-words" }, state.lang === "en"
-                    ? [el("span", { class: "sanad-en-word", dir: "ltr", text: "SANAD" }), el("span", { class: "sanad-ar-word", dir: "rtl", text: "سند" })]
-                    : [el("span", { class: "sanad-ar-word", dir: "rtl", text: "سند" }), el("span", { class: "sanad-en-word", dir: "ltr", text: "SANAD" })])
-                ])
-              ])
-            ])
-          ]),
-          el("section", { class: "stats-band" }, [
-            el("div", { class: "container stats-grid" }, d.stats.map(function (st, i) {
-              return el("div", { class: "stat-cell" }, [
-                el("span", { class: "icon-chip" }, svgIcon(statIcons[i], 18)),
-                el("div", { style: "min-width:0;" }, [el("p", { class: "stat-val tabular", text: st[0] }), el("p", { class: "stat-lbl", text: st[1] }), el("p", { class: "stat-sub", text: st[2] })])
-              ]);
-            }))
-          ]),
-          el("section", { class: "container section-block" }, [moodBox]),
-          el("section", { class: "journey-band" }, [
-            el("div", { class: "container" }, [
-              el("h2", { class: "section-title", text: d.journeyH }),
-              el("p", { class: "section-sub", text: d.journeyS }),
-              el("div", { class: "journey-grid" }, d.journey.map(function (st) {
-                return el("div", { class: "journey-card" }, [
-                  el("div", { style: "display:flex;justify-content:center;align-items:center;gap:10px;" }, [el("span", { class: "icon-chip icon-chip-bronze" }, svgIcon(st[1], 18)), el("span", { class: "journey-num tabular", text: st[0] })]),
-                  el("h3", { style: "margin-top:12px;font-size:var(--fs-h3);", text: st[2] }),
-                  el("p", { style: "margin-top:6px;font-size:var(--fs-meta);color:var(--t-muted);", text: st[3] })
-                ]);
-              }))
-            ])
-          ]),
-          el("section", { class: "container section-block" }, [
-            el("div", { class: "section-head" }, [el("div", null, [el("h2", { class: "section-title" }, [svgIcon("sparkle", 20), el("span", { text: d.pillarsH })]), el("p", { class: "section-sub", text: d.pillarsS })])]),
-            el("div", { class: "pillars-grid" }, d.pillars.map(function (p) {
-              return el("article", { class: "card pillar-card" }, [
-                sanctuarySvg(p.kind),
-                el("div", { class: "pillar-body" }, [
-                  el("h3", { style: "display:flex;align-items:center;justify-content:center;gap:8px;font-size:var(--fs-h3);color:var(--t-main-text);" }, [svgIcon(p.icon, 16), el("span", { text: p.title })]),
-                  el("p", { style: "font-size:var(--fs-meta);color:var(--t-muted);flex:1;", text: p.desc }),
-                  el("ul", { class: "bullet-list" }, p.bullets.map(function (b) { return el("li", { class: "bullet-item" }, [el("span", { style: "color:var(--t-ok);display:flex;" }, svgIcon("ok", 14)), el("span", { text: b })]); }))
-                ])
-              ]);
-            }))
-          ]),
-          el("section", { class: "container section-block", style: "padding-top:4px;" }, [
-            el("h2", { class: "section-title", text: d.supTitle }),
+          startSection(),
+          weatherSection(),
+          el("section", { class: "container section-block" }, [fold("mood", d.moodTitle.replace(/:$/, ""), [moodBox]),
+            fold("support", d.supTitle, [
             el("p", { class: "section-sub", text: d.supSub }),
             el("div", { class: "tabs-row", role: "tablist" }, d.supTabs.map(function (tb) {
               return el("button", { type: "button", role: "tab", "aria-selected": state.supTab === tb[0] ? "true" : "false", class: "tab-btn" + (state.supTab === tb[0] ? " active" : ""), onClick: function () { state.supTab = tb[0]; renderHome(main); } }, [svgIcon(tb[1], 14), el("span", { text: tb[2] })]);
@@ -1908,7 +2005,7 @@
                 copyPhBtn
               ])
             ])
-          ]),
+          ])]),
           buildEmergencySection()
         );
       }
@@ -2199,7 +2296,8 @@
       function riyadhTime() {
         var d = new Date(Date.now() + 3 * 3600000); /* الرياض UTC+3 دون توقيت صيفي */
         function p(n) { return (n < 10 ? "0" : "") + n; }
-        return { h: d.getUTCHours(), text: p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds()) };
+        var h = d.getUTCHours(), suf = state.lang === "en" ? (h < 12 ? "AM" : "PM") : (h < 12 ? "ص" : "م"); /* نظام ١٢ ساعة */
+        return { h: h, text: (h % 12 || 12) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds()) + " " + suf };
       }
       function greetingText() {
         var en = state.lang === "en", am = riyadhTime().h < 12;
@@ -2207,46 +2305,10 @@
       }
       function tickClock() {
         var t = riyadhTime().text;
-        Array.prototype.forEach.call(document.querySelectorAll("[data-clock]"), function (n) { n.textContent = t; });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-clock]"), function (n) { n.textContent = t; n.dir = state.lang === "en" ? "ltr" : "rtl"; });
         var w = document.getElementById("welcome-title");
         if (w && w.textContent !== greetingText()) w.textContent = greetingText();
       }
-      function showWelcome() {
-        var dlg = el("dialog", { class: "welcome first", "aria-labelledby": "welcome-title" });
-        if (typeof dlg.showModal !== "function") return;
-        function close() { if (dlg.open) dlg.close(); }
-        dlg.addEventListener("close", function () { dlg.remove(); renderAll(); });
-        function paint(chosen) {
-          var d = UI[state.lang]; var en = state.lang === "en";
-          var mood = null; d.moods.forEach(function (m) { if (m[0] === chosen) mood = m; });
-          var kids = [
-            el("div", { class: "welcome-logo" }, brandMark(76)),
-            el("h2", { id: "welcome-title", text: greetingText() }),
-            el("div", { class: "clock clock-lg" }, [svgIcon("clock", 16), el("bdi", { class: "tabular", dir: "ltr", "data-clock": "", text: riyadhTime().text }), el("span", { text: en ? "Abha time" : "بتوقيت أبها" })]),
-            el("p", { text: d.moodTitle.replace(/:$/, "") }),
-            el("div", { class: "welcome-moods", role: "group", "aria-label": d.moodTitle }, d.moods.map(function (m) {
-              return el("button", { type: "button", "data-mood": m[0], class: "mood-btn" + (chosen === m[0] ? " selected" : ""), "aria-pressed": chosen === m[0] ? "true" : "false", onClick: function () { state.selMood = m[0]; dlg.classList.remove("first"); paint(m[0]); var b = dlg.querySelector('[data-mood="' + m[0] + '"]'); if (b) b.focus(); } }, [svgIcon(m[1], 22), el("span", { text: m[2] })]);
-            }))
-          ];
-          if (mood) kids.push(el("div", { class: "sand-box welcome-reply", "aria-live": "polite" }, [
-            el("p", { style: "margin-top:0;color:var(--t-ink);", text: mood[3] }),
-            el("div", { class: "welcome-actions" }, [el("button", { type: "button", class: "btn btn-primary", onClick: function () { close(); if (mood[5] === "sleep") { state.grTab = "sleep"; navigateToSection("grounding"); } else navigateToSection(mood[5]); } }, el("span", { text: mood[4] }))])
-          ]));
-          kids.push(el("div", { class: "welcome-actions" }, [
-            el("button", { type: "button", class: "btn btn-outline", onClick: close }, el("span", { text: mood ? (en ? "Go to home" : "الدخول إلى الرئيسية") : (en ? "Skip" : "تخطّي") })),
-            el("button", { type: "button", class: "btn btn-subtle", onClick: function () { dlg.classList.remove("first"); toggleLang(); paint(chosen); } }, el("span", { text: d.langSwitch }))
-          ]));
-          kids.push(el("div", { class: "welcome-help" }, [el("span", { text: en ? "Need urgent help?" : "تحتاج مساعدة عاجلة؟" })].concat(d.contacts.map(function (c) {
-            return el("a", { href: "tel:" + c[1], target: "_top", "aria-label": c[0] + " " + c[1] }, el("bdi", { dir: "ltr", text: c[1] }));
-          }))));
-          dlg.dir = d.dir;
-          dlg.replaceChildren.apply(dlg, kids);
-        }
-        paint(state.selMood);
-        document.getElementById("app-shell").appendChild(dlg);
-        dlg.showModal();
-      }
-
       function renderScreening(main) {
         var d = UI[state.lang];
         var box = el("div", { class: "card card-pad" });
@@ -2298,6 +2360,10 @@
           box.appendChild(el("h1", { style: "margin-top:14px;font-size:var(--fs-h2);", text: rt.t }));
           box.appendChild(el("p", { style: "margin-top:6px;color:var(--t-muted);", text: rt.s }));
           box.appendChild(el("ul", { class: "bullet-list", style: "margin-top:12px;" }, rt.tips.map(function (tip) { return el("li", { class: "bullet-item" }, [el("span", { style: "color:var(--t-main-text);display:flex;" }, svgIcon("ok", 14)), el("span", { text: tip })]); })));
+          if (r.route !== "urgent" && !r.item9) box.appendChild(el("div", { class: "cta-row next-steps", style: "justify-content:center;margin-top:14px;" }, [
+            el("button", { type: "button", class: "btn btn-primary", onClick: function () { navigateToSection("grounding", "breath"); } }, [svgIcon("wind", 15), el("span", { text: state.lang === "en" ? "Breathe now" : "تنفّس الآن" })]),
+            r.pScore < 15 && r.gScore < 15 ? el("button", { type: "button", class: "btn btn-outline", onClick: function () { navigateToSection("grounding", "program"); } }, [svgIcon("moon", 15), el("span", { text: state.lang === "en" ? "14-day program" : "برنامج ١٤ يوماً" })]) : null
+          ].filter(Boolean)));
           box.appendChild(buildResultViz(r, allQ));
           var copySumBtn = el("button", { type: "button", class: "btn btn-subtle" }, [svgIcon("copy", 14), el("span", { text: d.scCopySum })]);
           bindCopyBtn(copySumBtn, buildPlainSummary(r, state.lang), d.scCopySum, d.scCopiedSum);
@@ -2370,6 +2436,277 @@
         }
         main.replaceChildren(wrap);
       }
+
+
+      /* بطاقة «أبها الآن»: الساعة والتاريخ والطقس (Open-Meteo، دون مفتاح ودون طلب موقع المستخدم) */
+      var WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=18.2164&longitude=42.5053&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FRiyadh&forecast_days=1";
+      var wx = { data: null, at: 0, busy: false, failed: false };
+      function wxKind(code, day) {
+        if (code >= 95) return ["storm", "عواصف رعدية", "Thunderstorms", "storm"];
+        if (code >= 51) return ["rain", "أمطار", "Rain", "rain"];
+        if (code === 45 || code === 48) return ["fog", "ضباب", "Fog", "fog"];
+        if (code === 3) return ["cloud", "غائم", "Cloudy", "cloud"];
+        if (code === 2) return [day ? "cloudSun" : "cloud", "غائم جزئياً", "Partly cloudy", "cloud"];
+        return day ? ["sun", "صحو", "Clear", "sun"] : ["moon", "ليلة صافية", "Clear night", "night"];
+      }
+      function wxTip(c, en) {
+        var t = c.temperature_2m, code = c.weather_code;
+        if (code >= 95) return en ? "Stay indoors until the storm passes. A few slow breaths can help." : "ابقَ في مكان آمن حتى تهدأ العاصفة، وخذ أنفاساً بطيئة.";
+        if (code >= 51) return en ? "Rainy weather: a warm drink and a quiet moment." : "أجواء ممطرة: مشروب دافئ ولحظة هدوء.";
+        if (!c.is_day) return en ? "A calm evening: dim the screens before sleep." : "مساء هادئ: خفف الشاشات قبل النوم.";
+        if (t >= 34) return en ? "It is hot: drink water and rest in the shade." : "الجو حار: اشرب الماء وارتح في الظل.";
+        if (t <= 12) return en ? "It is cool: dress warmly and move gently." : "الجو بارد: تدفأ وتحرك بلطف.";
+        return en ? "Pleasant weather for a short walk." : "أجواء لطيفة لمشية قصيرة.";
+      }
+      function wxDate(en) {
+        try { return new Intl.DateTimeFormat(en ? "en-GB" : "ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()); } catch (e) { return ""; }
+      }
+      function wxPaint(box) {
+        var en = state.lang === "en", d = wx.data, kids;
+        if (!d) {
+          box.removeAttribute("data-sky");
+          kids = [el("p", { class: "wx-note", text: wx.failed ? (en ? "Weather is unavailable right now." : "تعذّر جلب الطقس الآن.") : (en ? "Loading weather…" : "جارٍ جلب الطقس…") })];
+        } else {
+          var c = d.current, k = wxKind(c.weather_code, c.is_day), r = Math.round;
+          box.setAttribute("data-sky", c.is_day ? k[3] : "night");
+          var chip = function (lbl, val) { return el("li", null, [el("span", { text: lbl }), el("bdi", { dir: "ltr", text: val })]); };
+          kids = [
+            el("div", { class: "wx-now" }, [
+              el("span", { class: "wx-ico" }, svgIcon(k[0], 44)),
+              el("bdi", { class: "wx-temp", dir: "ltr", text: r(c.temperature_2m) + "°" }),
+              el("span", { class: "wx-cond", text: en ? k[2] : k[1] })
+            ]),
+            el("ul", { class: "wx-chips" }, [
+              chip(en ? "Feels like" : "المحسوسة", r(c.apparent_temperature) + "°"),
+              chip(en ? "High / Low" : "العظمى / الصغرى", r(d.daily.temperature_2m_max[0]) + "° / " + r(d.daily.temperature_2m_min[0]) + "°"),
+              chip(en ? "Rain chance" : "احتمال المطر", r(d.daily.precipitation_probability_max[0] || 0) + "%"),
+              chip(en ? "Humidity" : "الرطوبة", r(c.relative_humidity_2m) + "%")
+            ]),
+            el("p", { class: "wx-tip", text: wxTip(c, en) })
+          ];
+        }
+        box.replaceChildren.apply(box, kids);
+      }
+      function wxLoad(box) {
+        if (wx.data && Date.now() - wx.at < 1800000) return;
+        if (wx.busy || typeof fetch !== "function") return;
+        wx.busy = true; wx.failed = false;
+        var ctl = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+        fetch(WX_URL, { signal: ctl ? ctl.signal : undefined, referrerPolicy: "no-referrer" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (j) { if (!j.current || typeof j.current.temperature_2m !== "number" || !j.daily) throw new Error("shape"); wx.data = j; wx.at = Date.now(); })
+          .catch(function () { wx.data = null; wx.failed = true; })
+          .then(function () {
+            clearTimeout(timer); wx.busy = false;
+            Array.prototype.forEach.call(document.querySelectorAll(".wx-body"), wxPaint);
+          });
+      }
+      function weatherSection() {
+        var en = state.lang === "en";
+        var body = el("div", { class: "wx-body", "aria-live": "polite" });
+        var card = el("section", { class: "wx-band", "aria-label": en ? "Abha now" : "أبها الآن" }, el("div", { class: "container" }, el("div", { class: "wx-card" }, [
+          el("div", { class: "wx-time" }, [
+            el("h2", { text: en ? "Abha now" : "أبها الآن" }),
+            el("bdi", { class: "wx-clock tabular", dir: en ? "ltr" : "rtl", "data-clock": "", text: riyadhTime().text }),
+            el("p", { text: wxDate(en) })
+          ]),
+          body,
+          el("p", { class: "wx-src" }, el("a", { href: "https://open-meteo.com/", target: "_blank", rel: "noopener noreferrer", text: en ? "Weather data: Open-Meteo.com (CC BY 4.0)" : "بيانات الطقس: Open-Meteo.com (CC BY 4.0)" }))
+        ])));
+        wxPaint(body); wxLoad(body);
+        return card;
+      }
+
+      /* ===== برنامج «هدوء ونوم» ١٤ يوماً: مجاني، ولا يعتمد على المساعد الذكي ===== */
+      var PROG_KEY = "sanad-program-v1";
+      var prog = { adult: false, safe: false, blocked: false, refer: false, note: "", day: 0, done: [], save: false, stress: -1 };
+      (function () {
+        try {
+          var v = JSON.parse(window.localStorage.getItem(PROG_KEY));
+          if (v && Array.isArray(v.done)) { prog.done = v.done.filter(function (n) { return n === Math.floor(n) && n >= 0 && n < 14; }); prog.save = true; }
+        } catch (e) {}
+      })();
+      function progStore() {
+        try {
+          if (prog.save) window.localStorage.setItem(PROG_KEY, JSON.stringify({ done: prog.done }));
+          else window.localStorage.removeItem(PROG_KEY);
+        } catch (e) {}
+      }
+
+      /* [الأيقونة، النوع، العنوان، ماذا تفعل، عادة النوم] ثم الإنجليزية */
+      var PROG_DAYS = [
+        ["pulse", "timer", "اعرف علامات توترك", "لاحظ جسمك: الكتفان، الفك، البطن، النفس. قل في نفسك أين تشعر بالشد.", "حدّد وقتاً ثابتاً للاستيقاظ.", "Notice your stress signs", "Check your shoulders, jaw, belly and breath. Name where you feel tight.", "Pick one fixed wake-up time."],
+        ["eye", "senses", "ارجع للحظة الحالية", "انظر حولك واضغط على الدائرة كلما وجدت شيئاً.", "استيقظ في وقتك الثابت.", "Come back to now", "Look around and tap the circle each time you find one.", "Get up at your fixed time."],
+        ["wind", "breath", "تنفّس أبطأ", "خذ شهيقاً مع اتساع الدائرة، وأخرج الهواء ببطء مع صغرها. بلا حبس للنفس.", "أبعد الجوال قبل النوم بنصف ساعة.", "Breathe slower", "Breathe in as the circle grows, out slowly as it shrinks. No breath holding.", "Put your phone away 30 minutes before bed."],
+        ["wind", "breath", "أبطئ جسمك", "اضغط قدميك على الأرض، ثم تنفّس مع الدائرة.", "لا قهوة ولا شاي بعد العصر.", "Slow your body", "Press your feet into the floor, then breathe with the circle.", "No coffee or tea after mid-afternoon."],
+        ["cloud", "thought", "الفكرة مجرد فكرة", "تذكّر فكرة مزعجة، وقل: «ألاحظ أني أفكر أن…». ثم دعها تمر.", "اجعل غرفتك مظلمة وباردة قليلاً.", "A thought is just a thought", "Recall a nagging thought and say: “I notice I’m thinking that…”. Let it pass.", "Keep your room dark and a little cool."],
+        ["cloud", "thought", "دع الأفكار تعبر", "الأفكار مثل الغيم: تأتي وتذهب. لا تطاردها ولا تدفعها.", "اكتب همومك على ورقة قبل النوم واتركها للغد.", "Let thoughts drift", "Thoughts are like clouds: they come and go. Don’t chase or push them.", "Write worries on paper and leave them for tomorrow."],
+        ["ok", "timer", "راجع أسبوعك", "ما أكثر تمرين ريّحك؟ كرّره الآن.", "حافظ على وقت الاستيقاظ حتى في الإجازة.", "Review your week", "Which exercise helped most? Do it again now.", "Keep the same wake-up time on days off."],
+        ["sparkle", "timer", "ما الذي يهمك؟", "اختر شيئاً واحداً مهماً لك: أهلك، صلاتك، صحتك، دراستك، عملك.", "تعرّض لضوء الصباح عدة دقائق.", "What matters to you?", "Choose one thing you care about: family, faith, health, study, work.", "Get a few minutes of morning light."],
+        ["sparkle", "timer", "خطوة صغيرة", "اعمل اليوم خطوة صغيرة جداً نحو ما اخترته أمس.", "تحرّك أو امشِ قليلاً خلال النهار.", "One small step", "Do one very small thing today toward what you chose.", "Walk or move a little during the day."],
+        ["userOk", "timer", "كن لطيفاً مع نفسك", "ضع يدك على صدرك وقل لنفسك ما تقوله لصديق متعب.", "لا تجعل القيلولة طويلة: نصف ساعة تكفي.", "Be kind to yourself", "Hand on chest; tell yourself what you would tell a tired friend.", "Keep naps short: 30 minutes is enough."],
+        ["phone", "timer", "تواصل مع شخص", "اتصل أو أرسل رسالة لشخص ترتاح له.", "خفّف العشاء الثقيل قبل النوم.", "Reach out", "Call or message someone you feel comfortable with.", "Avoid a heavy meal close to bedtime."],
+        ["cloud", "breath", "أفسح للشعور مكاناً", "لاحظ الشعور المزعج، وتنفّس حوله دون أن تقاومه.", "اجعل للنوم روتيناً هادئاً قصيراً.", "Make room for feelings", "Notice the hard feeling and breathe around it without fighting it.", "Have a short, calm bedtime routine."],
+        ["pulse", "muscle", "أرخِ عضلاتك", "شدّ قبضتيك وكتفيك برفق ثم أرخِها. تجاوز أي جزء يؤلمك.", "السرير للنوم فقط قدر الإمكان.", "Relax your muscles", "Gently tense fists and shoulders, then let go. Skip anything that hurts.", "Keep the bed for sleep as much as you can."],
+        ["shield", "timer", "خطتك القادمة", "اختر تمرينين تكمل بهما، وشخصاً تكلمه إذا ساء يومك.", "استمر على العادة التي نفعتك أكثر.", "Your plan from here", "Choose two exercises to keep, and one person to call on a bad day.", "Keep the sleep habit that helped most."]
+      ];
+
+      function progCalls() {
+        return el("div", { class: "pg-calls" }, UI[state.lang].contacts.filter(function (c) { return c[1] !== "911"; }).map(function (c) {
+          return el("a", { class: "pg-call", href: "tel:" + c[1] }, [el("bdi", { class: "tabular", dir: "ltr", text: c[1] }), el("span", { text: c[0] })]);
+        }));
+      }
+
+      /* دائرة متحركة: phases = [نص، ثوانٍ، حجم] */
+      function progCircle(phases, rounds, idle, onEnd) {
+        var en = state.lang === "en", timer = null, clock = null, seen = false;
+        var label = el("span", { class: "pg-circle-text", text: idle });
+        var sec = el("span", { class: "pg-circle-sec tabular", text: "" });
+        var dot = el("div", { class: "pg-circle" });
+        var stage = el("div", { class: "pg-stage" }, [dot, el("div", { class: "pg-circle-in", "aria-live": "polite" }, [label, sec])]);
+        var btnText = el("span", { text: en ? "Start" : "ابدأ" });
+        var btn = el("button", { type: "button", class: "btn btn-primary" }, [svgIcon("play", 15), btnText]);
+        function stop(msg) { clearTimeout(timer); clearInterval(clock); timer = null; dot.style.transitionDuration = ".4s"; dot.style.transform = "scale(.62)"; label.textContent = msg || idle; sec.textContent = ""; btnText.textContent = en ? "Start" : "ابدأ"; }
+        function run(i, r) {
+          if (seen && !stage.isConnected) { stop(); return; }
+          seen = true;
+          if (i === phases.length) { i = 0; r++; }
+          if (r === rounds) { stop(en ? "Well done" : "أحسنت"); if (onEnd) onEnd(); return; }
+          var p = phases[i], left = p[1];
+          label.textContent = p[0]; sec.textContent = left;
+          dot.style.transitionDuration = p[1] + "s"; dot.style.transform = "scale(" + p[2] + ")";
+          clearInterval(clock);
+          clock = setInterval(function () { if (!stage.isConnected) { stop(); return; } if (left > 1) sec.textContent = --left; }, 1000);
+          timer = setTimeout(function () { run(i + 1, r); }, p[1] * 1000);
+        }
+        btn.addEventListener("click", function () { if (timer) { stop(); return; } seen = false; btnText.textContent = en ? "Stop" : "إيقاف"; run(0, 0); });
+        return el("div", { class: "pg-anim" }, [stage, btn]);
+      }
+
+      function progExercise(kind) {
+        var en = state.lang === "en";
+        if (kind === "breath") return progCircle([[en ? "Breathe in" : "شهيق", 4, 1], [en ? "Breathe out" : "زفير", 6, 0.62]], 12, en ? "Ready?" : "جاهز؟");
+        if (kind === "muscle") return progCircle([[en ? "Tense gently" : "شدّ برفق", 5, 0.62], [en ? "Let go" : "أرخِ", 10, 1]], 8, en ? "Ready?" : "جاهز؟");
+        if (kind === "timer") return progCircle([[en ? "Take your time" : "خذ وقتك", 30, 1], [en ? "Keep going" : "استمر", 30, 0.75]], 3, en ? "3 minutes" : "٣ دقائق");
+        if (kind === "senses") {
+          var steps = en ? [[5, "things you see"], [4, "things you can touch"], [3, "sounds you hear"], [2, "smells"], [1, "taste"]]
+            : [[5, "أشياء تراها"], [4, "أشياء تلمسها"], [3, "أصوات تسمعها"], [2, "روائح تشمها"], [1, "طعم تتذوقه"]];
+          var s = 0, n = steps[0][0];
+          var num = el("span", { class: "pg-big tabular" }), txt = el("span", { class: "pg-circle-text" });
+          var tap = el("button", { type: "button", class: "pg-tap", "aria-live": "polite" }, [num, txt]);
+          var paint = function () { if (s < steps.length) { num.textContent = n; txt.textContent = steps[s][1]; } else { num.textContent = "✓"; txt.textContent = en ? "Well done" : "أحسنت"; } };
+          tap.addEventListener("click", function () { if (s >= steps.length) { s = 0; n = steps[0][0]; } else if (--n === 0) { s++; if (s < steps.length) n = steps[s][0]; } paint(); });
+          paint();
+          return el("div", { class: "pg-anim" }, [tap]);
+        }
+        var cloud = el("div", { class: "pg-cloud" }, [svgIcon("cloud", 96)]);
+        var go = el("button", { type: "button", class: "btn btn-primary" }, el("span", { text: en ? "Let it pass" : "دعها تمر" }));
+        go.addEventListener("click", function () { cloud.classList.remove("go"); void cloud.offsetWidth; cloud.classList.add("go"); });
+        return el("div", { class: "pg-anim" }, [el("div", { class: "pg-sky" }, [cloud]), go]);
+      }
+
+      /* تذكير يومي لمدة ١٤ يوماً (٩ مساءً بتوقيت السعودية) كملف تقويم يُنشأ على الجهاز */
+      function progReminder() {
+        var z = function (d) { return d.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"; };
+        var start = new Date(); start.setUTCHours(18, 0, 0, 0); if (start < new Date()) start.setUTCDate(start.getUTCDate() + 1);
+        var title = state.lang === "en" ? "SANAD: today’s calm exercise" : "سند: تمرين الهدوء لليوم";
+        var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SANAD//AR", "BEGIN:VEVENT", "UID:sanad-" + Date.now() + "@sanad", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(start), "DURATION:PT10M", "RRULE:FREQ=DAILY;COUNT=14", "SUMMARY:" + title, "URL:https://engernayef.github.io/sanad/", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + title, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+        var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+        var link = document.createElement("a"); link.href = url; link.download = "sanad-reminder.ics";
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+
+      function renderProgram(panel, rerender) {
+        var en = state.lang === "en";
+        var t = function (a, e) { return en ? e : a; };
+        var add = function (n) { panel.appendChild(n); return n; };
+        var button = function (cls, text, fn) { return el("button", { type: "button", class: "btn " + cls, onClick: fn }, el("span", { text: text })); };
+        panel.style.textAlign = "center";
+        add(el("h2", { class: "section-title", text: t("هدوء ونوم في ١٤ يوماً", "14 days to calm and sleep") }));
+
+        /* نتيجة الفحص في هذه الجلسة تسبق أسئلة الدخول */
+        var r = state.scResult;
+        if (r && r.item9) prog.blocked = true;
+        else if (r && (r.pScore >= 15 || r.gScore >= 15)) prog.refer = true;
+        if (prog.refer && !prog.blocked) {
+          add(el("p", { class: "pg-lead", text: t("نتيجة فحصك تقول إنك تستحق مساندة مختص قبل أي برنامج. احجز عند طبيب أو أخصائي نفسي، وإذا اشتد الأمر اتصل:", "Your screening result suggests you deserve a specialist’s support before any program. Book a doctor or psychologist, and if things get worse call:") }));
+          add(progCalls());
+          return;
+        }
+        if (prog.blocked) {
+          add(el("p", { class: "pg-lead", text: t("سلامتك أهم من أي برنامج، وأنت تستحق مساعدة من إنسان الآن. اتصل بأحد هذه الأرقام، ولا تبقَ وحدك.", "Your safety matters more than any program, and you deserve help from a person now. Call one of these numbers, and don’t stay alone.") }));
+          add(progCalls());
+          return;
+        }
+        if (!prog.safe) {
+          add(el("p", { class: "pg-lead", text: t("مجاني تماماً. تمرين قصير وعادة نوم واحدة كل يوم.", "Completely free. One short exercise and one sleep habit a day.") }));
+          add(el("p", { class: "pg-q", text: !prog.adult ? t("هل عمرك ١٨ سنة أو أكثر؟", "Are you 18 or older?") : t("هل تراودك هذه الأيام أفكار بإيذاء نفسك، أو أنك لو لم تكن موجوداً أفضل؟", "Lately, have you had thoughts of harming yourself, or that you’d be better off not here?") }));
+          if (!prog.adult) {
+            add(el("div", { class: "pg-yesno" }, [
+              button("btn-primary", t("نعم", "Yes"), function () { prog.adult = true; prog.note = ""; rerender(); }),
+              button("btn-outline", t("لا", "No"), function () { prog.note = "minor"; rerender(); })
+            ]));
+            if (prog.note === "minor") add(el("p", { class: "pg-lead", role: "status", text: t("هذا البرنامج للكبار. كلّم أحد والديك أو المرشد الطلابي، وإذا كنت في خطر اتصل بـ ٩٩٧ أو ٩٩٩.", "This program is for adults. Talk to a parent or school counsellor. If you are in danger, call 997 or 999.") }));
+          } else {
+            add(el("div", { class: "pg-yesno" }, [
+              button("btn-outline", t("نعم", "Yes"), function () { prog.blocked = true; rerender(); }),
+              button("btn-primary", t("لا", "No"), function () { prog.safe = true; prog.day = progNext(); rerender(); })
+            ]));
+          }
+          add(el("p", { class: "pg-small", text: t("إجاباتك لا تُحفظ ولا تُرسل. البرنامج لم يراجعه مختص بعد، وليس علاجاً. الحامل ومن لديه مرض قلب أو تنفس أو إصابة: تنفّس على راحتك ولا تشدّ العضلات قبل سؤال الطبيب. إذا كانت لديك حالة نفسية مشخصة فاستشر مختصك أولاً.", "Your answers are not stored or sent. No specialist has reviewed this program yet, and it is not treatment. If you are pregnant or have a heart, breathing or muscle condition, breathe at your own pace and ask a doctor before tensing muscles. If you have a diagnosed condition, ask your clinician first.") }));
+          return;
+        }
+
+        var next = progNext(), d = PROG_DAYS[prog.day], o = en ? 5 : 2;
+        add(el("p", { class: "pg-small", text: t("أنجزت " + prog.done.length + " من 14", prog.done.length + " of 14 done") }));
+        add(el("div", { class: "pg-bar", role: "presentation" }, [el("span", { style: "width:" + (prog.done.length / 14 * 100) + "%;" })]));
+        add(el("div", { class: "pg-days", role: "group", "aria-label": t("أيام البرنامج", "Program days") }, PROG_DAYS.map(function (x, i) {
+          var done = prog.done.indexOf(i) >= 0;
+          return el("button", { type: "button", class: "pg-day" + (done ? " done" : "") + (i === prog.day ? " current" : ""), disabled: !done && i > next, "aria-current": i === prog.day ? "step" : null, "aria-label": t("اليوم ", "Day ") + (i + 1) + (done ? t("، مكتمل", ", done") : ""), onClick: function () { prog.day = i; prog.stress = -1; rerender(); } }, done ? svgIcon("ok", 16) : el("span", { class: "tabular", text: i + 1 }));
+        })));
+
+        add(el("div", { class: "pg-card" }, [
+          el("span", { class: "icon-chip" }, svgIcon(d[0], 22)),
+          el("p", { class: "pg-small", text: t("اليوم ", "Day ") + (prog.day + 1) }),
+          el("h3", { class: "pg-title", text: d[o] }),
+          el("p", { class: "pg-lead", text: d[o + 1] }),
+          progExercise(d[1]),
+          el("p", { class: "pg-habit" }, [svgIcon("moon", 18), el("span", { text: t("الليلة: ", "Tonight: ") + d[o + 2] })])
+        ]));
+
+        add(el("p", { class: "pg-small" }, [el("span", { text: t("توقّف إذا شعرت بدوخة أو زاد ضيقك. تحتاج مساعدة؟ ", "Stop if you feel dizzy or worse. Need help? ") }), el("a", { href: "tel:997" }, el("bdi", { dir: "ltr", text: "997" })), el("span", { text: " · " }), el("a", { href: "tel:937" }, el("bdi", { dir: "ltr", text: "937" }))]));
+        add(el("p", { class: "pg-q", text: t("كيف توترك الآن؟", "How stressed are you now?") }));
+        var faces = en ? ["Calm", "A little", "Medium", "High", "Very high"] : ["مرتاح", "قليل", "متوسط", "عالٍ", "عالٍ جداً"];
+        add(el("div", { class: "pg-scale", role: "group" }, faces.map(function (f, i) {
+          return el("button", { type: "button", class: "pg-level" + (prog.stress === i ? " on" : ""), "data-level": i, "aria-pressed": prog.stress === i ? "true" : "false", onClick: function () {
+            prog.stress = i;
+            var all = panel.querySelectorAll(".pg-level");
+            for (var k = 0; k < all.length; k++) { all[k].classList.toggle("on", k === i); all[k].setAttribute("aria-pressed", k === i ? "true" : "false"); }
+            help.hidden = i < 4;
+          } }, [el("i", { "aria-hidden": "true" }), el("span", { text: f })]);
+        })));
+        var help = add(el("div", { class: "sand-box pg-help", role: "status" }, [
+          el("p", { text: t("إذا استمر التوتر العالي أو صار يعطّل يومك، راجع مختصاً أو اتصل:", "If stress stays this high or disrupts your day, see a specialist or call:") }), progCalls()
+        ]));
+        help.hidden = prog.stress < 4;
+
+        add(el("div", { class: "cta-row", style: "justify-content:center;margin-top:16px;" }, [
+          button("btn-primary btn-lg", prog.done.indexOf(prog.day) >= 0 ? t("اليوم مكتمل ✓", "Day done ✓") : t("أنهيت تمرين اليوم", "I finished today"), function () {
+            if (prog.done.indexOf(prog.day) < 0) prog.done.push(prog.day);
+            prog.day = progNext(); prog.stress = -1; progStore(); rerender();
+          })
+        ]));
+        if (prog.done.length === 14) add(el("p", { class: "pg-q", role: "status", text: t("أكملت البرنامج. أحسنت!", "You completed the program. Well done!") }));
+
+        add(el("div", { class: "cta-row", style: "justify-content:center;margin-top:12px;" }, [el("button", { type: "button", class: "btn btn-outline pg-remind", onClick: progReminder }, [svgIcon("clock", 15), el("span", { text: t("ذكّرني كل ليلة في التقويم", "Add a nightly calendar reminder") })])]));
+        var box = el("input", { type: "checkbox", id: "pg-save", checked: prog.save });
+        box.addEventListener("change", function () { prog.save = box.checked; progStore(); });
+        add(el("label", { class: "pg-save", for: "pg-save" }, [box, el("span", { text: t("احفظ الأيام التي أنجزتها على هذا الجهاز", "Remember my finished days on this device") })]));
+        add(button("btn-subtle", t("امسح تقدّمي", "Erase my progress"), function () { prog.done = []; prog.save = false; prog.day = 0; prog.stress = -1; progStore(); rerender(); }));
+      }
+      function progNext() { for (var i = 0; i < 14; i++) if (prog.done.indexOf(i) < 0) return i; return 13; }
 
 
       /* (11) محرك المساعد الذكي المدمج (محلي 100% — دون تشخيص أو هلوسة) */
@@ -2719,7 +3056,7 @@
       function askAI(lang) {
         var turn = ++aiTurn, t = UI[lang].ai;
         var history = state.msgs.filter(function (m) { return m.ai; }).slice(-12).map(function (m) { return { role: m.role, content: m.text }; });
-        var bubble = pushMsg({ role: "assistant", text: t.thinking, citations: [] });
+        var bubble = pushMsg({ role: "assistant", text: t.thinking, citations: [], pending: true, lang: lang });
         state.sending = true; renderDrawer();
         var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 30000);
         fetch(APP_CONFIG.aiEndpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lang: lang, messages: history }), signal: ctrl.signal, credentials: "omit", referrerPolicy: "origin" })
@@ -2727,9 +3064,9 @@
           .then(function (data) {
             if (turn !== aiTurn) return;
             if (!data || typeof data.text !== "string" || !data.text) throw new Error("empty");
-            bubble.text = data.text.slice(0, 4000); bubble.ai = true; bubble.crisis = data.crisis === true;
+            bubble.pending = false; bubble.text = data.text.slice(0, 4000); bubble.ai = true; bubble.crisis = data.crisis === true;
           })
-          .catch(function () { if (turn === aiTurn) { bubble.text = t.error; bubble.crisis = false; } })
+          .catch(function () { if (turn === aiTurn) { bubble.pending = false; bubble.retry = true; bubble.text = t.error; bubble.crisis = false; } })
           .then(function () { clearTimeout(timer); if (turn === aiTurn) { state.sending = false; renderDrawer(); } });
       }
 
@@ -2790,15 +3127,18 @@
         wrap.appendChild(el("h1", { class: "section-title" }, [svgIcon("wind", 22), el("span", { text: d.grTitle })]));
         wrap.appendChild(el("p", { style: "margin-top:8px;color:var(--t-muted);", text: d.grSub }));
         var tabs = [
+          ["program", "sparkle", state.lang === "en" ? "14 days" : "برنامج ١٤ يوماً"],
           ["breath", "wind", d.grTabs.breath], ["sensory", "eye", d.grTabs.sensory], ["pmr", "pulse", d.grTabs.pmr],
           ["unhook", "note", d.grExtraTabs.unhook], ["sleep", "moon", d.grExtraTabs.sleep], ["safety", "shield", d.grTabs.safety]
         ];
-        wrap.appendChild(el("div", { class: "tabs-row", role: "tablist" }, tabs.map(function (tb) {
+        wrap.appendChild(el("div", { class: "tabs-row tiles", role: "tablist" }, tabs.map(function (tb) {
           return el("button", { type: "button", role: "tab", "aria-selected": state.grTab === tb[0] ? "true" : "false", class: "tab-btn" + (state.grTab === tb[0] ? " active" : ""), onClick: function () { stopBreath(); state.grTab = tb[0]; renderGrounding(main); } }, [svgIcon(tb[1], 15), el("span", { text: tb[2] })]);
         })));
 
         var panel = el("div", { class: "card card-pad", style: "margin-top:20px;" });
-        if (state.grTab === "breath") {
+        if (state.grTab === "program") {
+          renderProgram(panel, function () { if (state.view === "grounding") renderGrounding(main); });
+        } else if (state.grTab === "breath") {
           var durs = [4, 4, 6];
           panel.style.textAlign = "center";
           panel.appendChild(el("div", { class: "orb-stage" }, [
@@ -3124,7 +3464,8 @@
         document.documentElement.dir = d.dir;
         document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
         document.title = d.title;
-        var ck = document.querySelector(".header-controls .clock"); if (ck) ck.title = state.lang === "en" ? "Abha time (24-hour)" : "توقيت أبها (24 ساعة)";
+        var fb = document.getElementById("font-toggle"); if (fb) { fb.setAttribute("aria-label", state.lang === "en" ? "A+ larger text" : "أ+ تكبير الخط"); fb.firstChild.textContent = state.lang === "en" ? "A+" : "أ+"; }
+        var ck = document.querySelector(".header-controls .clock"); if (ck) ck.title = state.lang === "en" ? "Abha time" : "توقيت أبها";
         document.getElementById("skip-link").textContent = d.skip;
         document.getElementById("header-brand-mark").replaceChildren(brandMark(28));
         var hWords = document.getElementById("header-brand-words");
@@ -3202,8 +3543,26 @@
           el("div", { class: "footer-copyright-card" }, [el("p", { text: d.ftCopy }), el("p", { class: "footer-credit", text: d.ftCredit }), el("p", { class: "footer-role", text: state.lang === "en" ? "PhD Researcher · College of Computer Science, King Khalid University" : "باحث دكتوراه · كلية علوم الحاسب، جامعة الملك خالد" })])
         ]));
 
-        var off = document.getElementById("offline-bar");
-        if (navigator.onLine === false) { off.classList.remove("hidden"); off.textContent = d.offline; } else off.classList.add("hidden");
+        offlineGate();
+      }
+
+      /* الصفحة تعمل مع الإنترنت فقط؛ عند الانقطاع تبقى أرقام الطوارئ متاحة للاتصال */
+      function offlineGate() {
+        var g = document.getElementById("offline-gate");
+        if (navigator.onLine !== false) { if (g) { if (g.open) g.close(); g.remove(); } return; }
+        var d = UI[state.lang];
+        if (!g) {
+          g = el("dialog", { id: "offline-gate", class: "offline-gate", "aria-labelledby": "offline-msg" });
+          if (typeof g.showModal !== "function") return;
+          g.addEventListener("cancel", function (e) { e.preventDefault(); });
+          g.addEventListener("close", function () { if (navigator.onLine === false && g.isConnected) g.showModal(); });
+          document.getElementById("app-shell").appendChild(g);
+        }
+        g.dir = d.dir;
+        g.replaceChildren(el("p", { id: "offline-msg", text: d.offline }), el("div", { class: "offline-nums" }, ["997", "999", "937", "1919"].map(function (n) {
+          return el("a", { href: "tel:" + n }, el("bdi", { dir: "ltr", text: n }));
+        })));
+        if (!g.open) g.showModal();
       }
 
       function starterIcon(t) {
@@ -3216,6 +3575,33 @@
         return "check";
       }
 
+      /* اقتراح أدوات من الصفحة بحسب كلام المستخدم (يعمل على الجهاز) */
+      function chatActions(userText) {
+        var n = normalizeAr(userText || "").toLowerCase();
+        var go = function (ar, en, view, sub) { return { labelAr: ar, labelEn: en, view: view, subTab: sub }; };
+        var breath = go("تنفّس معي", "Breathe with me", "grounding", "breath"), program = go("برنامج ١٤ يوماً", "14-day program", "grounding", "program");
+        if (/نوم|انام|ارق|سهر|sleep|insomnia/.test(n)) return [program, go("روتين المساء", "Evening routine", "grounding", "sleep")];
+        if (/قلق|توتر|خوف|خايف|هلع|مخنوق|عصب|غضب|anx|panic|stress|angry|worr|overwhelm/.test(n)) return [breath, go("ركّز على ما حولك", "Ground yourself", "grounding", "sensory")];
+        if (/حزين|حزن|اكتئاب|مكتئب|متضايق|ضيق|وحيد|sad|depress|lonely|down/.test(n)) return [go("أفحص حالتي", "Check how I am", "screening"), breath];
+        if (/ضغط|دراس|اختبار|شغل|دوام|work|study|exam/.test(n)) return [program, breath];
+        return [];
+      }
+      /* القراءة الصوتية بصوت مثبّت على الجهاز فقط، فلا يُرسل النص لأي خدمة */
+      function localVoice(lang) {
+        if (!window.speechSynthesis) return null;
+        return window.speechSynthesis.getVoices().filter(function (v) { return v.localService && v.lang.toLowerCase().indexOf(lang) === 0; })[0] || null;
+      }
+      function speak(text) {
+        var sy = window.speechSynthesis, lang = /[\u0621-\u064A]/.test(text) ? "ar" : "en";
+        if (sy.speaking) { sy.cancel(); return; }
+        var u = new window.SpeechSynthesisUtterance(text); u.voice = localVoice(lang); u.lang = lang === "ar" ? "ar-SA" : "en-US"; u.rate = 0.95; sy.speak(u);
+      }
+      function retryAI(m) {
+        if (state.sending) return;
+        state.msgs.splice(state.msgs.indexOf(m), 1);
+        askAI(m.lang);
+      }
+
       function renderDrawer() {
         var d = UI[state.lang]; var isEn = state.lang === "en";
         var fab = document.getElementById("assistant-fab");
@@ -3224,57 +3610,69 @@
         fab.setAttribute("aria-label", d.chatName);
         dr.setAttribute("aria-label", d.chatName);
         fab.replaceChildren(state.drawerOpen ? svgIcon("close", 20) : saudiAvatar(40), el("span", { text: state.drawerOpen ? d.chatClose : d.chatName }));
-        if (!state.drawerOpen) { dr.classList.add("hidden"); return; }
+        if (!state.drawerOpen) { dr.classList.add("hidden"); if (window.speechSynthesis) window.speechSynthesis.cancel(); return; }
         dr.classList.remove("hidden");
 
-        var scopeRow = el("div", { class: "scope-row", role: "tablist", "aria-label": d.scopeTitle }, ASSISTANT_SCOPES.map(function (s) {
-          var isAct = state.chatScope === s.key;
-          return el("button", { type: "button", role: "tab", "aria-selected": isAct ? "true" : "false", class: "scope-btn" + (isAct ? " active" : ""), onClick: function () { state.chatScope = isAct ? "all" : s.key; renderDrawer(); } }, [svgIcon({ screening: "check", grounding: "wind", sources: "book", emergency: "phone" }[s.key], 12), el("span", { text: isEn ? s.labelEn : s.labelAr })]);
-        }));
-        var topStarters = (SCOPE_STARTERS[state.lang] && SCOPE_STARTERS[state.lang][state.chatScope]) || d.chatStarters;
-        var scopeBar = el("div", { class: "scope-bar" }, [
-          el("span", { class: "drawer-sec-label", text: d.scopeTitle }), scopeRow,
-          el("div", { class: "starters-chips" + (topStarters.length % 2 === 0 ? " two-up" : "") }, topStarters.map(function (st) { return el("button", { type: "button", class: "starter-chip", onClick: function () { sendAssistantMessage(st); } }, [svgIcon(starterIcon(st), 12), el("span", { text: st })]); }))
-        ]);
-
         var log = el("div", { class: "chat-log", id: "assistant-chat-log", "aria-live": "polite" });
-        state.msgs.forEach(function (m) {
+        var lastUser = "";
+        state.msgs.forEach(function (m, i) {
           var grp = el("div", { class: "msg-group" });
-          if (m.role === "assistant") grp.appendChild(el("div", { class: "bot-msg-row" }, [saudiAvatar(32), el("div", { class: "bubble bubble-bot", dir: "auto", text: m.text })]));
-          else grp.appendChild(el("div", { class: "user-msg-row" }, [el("div", { class: "bubble bubble-user", dir: "auto", text: m.text }), el("span", { class: "msg-ico", "aria-hidden": "true" }, svgIcon("user", 17))]));
+          var last = i === state.msgs.length - 1;
+          if (m.role === "assistant") grp.appendChild(el("div", { class: "bot-msg-row" }, [saudiAvatar(32), m.pending
+            ? el("div", { class: "bubble bubble-bot typing", role: "status", "aria-label": m.text }, [el("i"), el("i"), el("i")])
+            : el("div", { class: "bubble bubble-bot", dir: "auto", text: m.text })]));
+          else { lastUser = m.text; grp.appendChild(el("div", { class: "user-msg-row" }, [el("div", { class: "bubble bubble-user", dir: "auto", text: m.text }), el("span", { class: "msg-ico", "aria-hidden": "true" }, svgIcon("user", 17))])); }
           if (m.crisis) grp.appendChild(buildAlertBox());
-          if (m.role === "assistant" && Array.isArray(m.citations) && m.citations.length) {
-            grp.appendChild(el("div", { class: "citation-row" }, m.citations.map(function (c) {
-              return el("button", { type: "button", class: "citation-btn", onClick: function () { if (typeof c.consentAnswer === "boolean") answerAiConsent(c.consentAnswer, c.lang); else if (c.ask) sendAssistantMessage(c.ask); else navigateToSection(c.view, c.subTab); } }, [svgIcon(isEn ? "arrowR" : "arrowL", 13), el("span", { text: isEn ? c.labelEn : c.labelAr })]);
-            })));
+          var btns = (m.role === "assistant" && Array.isArray(m.citations)) ? m.citations.slice() : [];
+          if (m.role === "assistant" && last && i > 0 && !m.crisis && !m.consent && !m.pending && !m.retry) {
+            chatActions(lastUser).forEach(function (x) { if (!btns.some(function (c) { return c.view === x.view && c.subTab === x.subTab; })) btns.push(x); });
           }
+          var row = el("div", { class: "citation-row" }, btns.slice(0, 3).map(function (c) {
+            return el("button", { type: "button", class: "citation-btn", onClick: function () { if (typeof c.consentAnswer === "boolean") answerAiConsent(c.consentAnswer, c.lang); else if (c.ask) sendAssistantMessage(c.ask); else navigateToSection(c.view, c.subTab); } }, [svgIcon(isEn ? "arrowR" : "arrowL", 13), el("span", { text: isEn ? c.labelEn : c.labelAr })]);
+          }));
+          if (m.retry && last) row.appendChild(el("button", { type: "button", class: "citation-btn", onClick: function () { retryAI(m); } }, [svgIcon("reset", 13), el("span", { text: isEn ? "Try again" : "أعد المحاولة" })]));
+          if (m.role === "assistant" && last && !m.pending && !m.consent && localVoice(/[\u0621-\u064A]/.test(m.text) ? "ar" : "en")) {
+            row.appendChild(el("button", { type: "button", class: "citation-btn", onClick: function () { speak(m.text); } }, [svgIcon("play", 13), el("span", { text: isEn ? "Listen" : "استمع" })]));
+          }
+          if (row.childNodes.length) grp.appendChild(row);
           log.appendChild(grp);
         });
+        if (state.msgs.length <= 1) {
+          var starters = isEn ? [["I feel anxious", "wind"], ["I can't sleep", "moon"], ["I feel sad", "cloud"], ["Study or work pressure", "note"]]
+            : [["أنا قلقان", "wind"], ["ما أقدر أنام", "moon"], ["حزين ومتضايق", "cloud"], ["ضغط دراسة أو شغل", "note"]];
+          log.appendChild(el("div", { class: "chat-starters" }, starters.map(function (st) {
+            return el("button", { type: "button", class: "chat-starter", onClick: function () { sendAssistantMessage(st[0]); } }, [svgIcon(st[1], 18), el("span", { text: st[0] })]);
+          })));
+        }
 
         var input = el("textarea", { class: "chat-input", id: "assistant-input", dir: "auto", rows: 1, maxlength: String(AGENT_SPEC.limits.maxQueryLength), placeholder: d.chatPh, "aria-label": d.chatName });
         input.value = state.chatDraft;
-        input.addEventListener("input", function () { state.chatDraft = input.value; });
-        input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); var v = input.value; input.value = ""; sendAssistantMessage(v); } });
-        var form = el("form", { class: "chat-form", onSubmit: function (e) { e.preventDefault(); var v = input.value; input.value = ""; sendAssistantMessage(v); } }, [
-          input, el("button", { type: "submit", class: "btn btn-primary", style: "min-height:44px;padding:0 14px;", "aria-label": d.chatSend }, svgIcon("send", 16))
+        var grow = function () { input.style.height = "auto"; if (input.scrollHeight) input.style.height = Math.min(92, input.scrollHeight + 3) + "px"; };
+        var submit = function () { if (state.sending) return; var v = input.value; input.value = ""; sendAssistantMessage(v); };
+        input.addEventListener("input", function () { state.chatDraft = input.value; grow(); });
+        input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
+        var form = el("form", { class: "chat-form", onSubmit: function (e) { e.preventDefault(); submit(); } }, [
+          input, el("button", { type: "submit", class: "btn btn-primary", style: "min-height:44px;padding:0 14px;", "aria-label": d.chatSend, disabled: state.sending }, svgIcon("send", 16))
         ]);
 
         dr.replaceChildren(
           el("div", { class: "drawer-head" }, [
             el("div", { class: "drawer-head-top" }, [
               el("div", { style: "display:flex;align-items:center;gap:9px;min-width:0;" }, [saudiAvatar(34), el("div", null, [el("div", { style: "font-size:var(--fs-card);font-weight:800;", text: d.chatName }), el("div", { class: "drawer-sub", text: d.chatSub })])]),
-              el("button", { type: "button", class: "icon-btn", "aria-label": d.chatClose, onClick: function () { state.drawerOpen = false; renderDrawer(); } }, svgIcon("close", 16))
+              el("div", { style: "display:flex;gap:6px;" }, [
+                el("button", { type: "button", class: "icon-btn", id: "clear-chat-btn", "aria-label": d.clearChat, title: d.clearChat, onClick: resetAssistantChat }, svgIcon("trash", 16)),
+                el("button", { type: "button", class: "icon-btn", "aria-label": d.chatClose, onClick: function () { state.drawerOpen = false; renderDrawer(); } }, svgIcon("close", 16))
+              ])
             ]),
             el("p", { class: "drawer-disclaimer", role: "note", text: d.chatScopeNote })
           ]),
-          el("div", { class: "drawer-help" }, [el("span", { text: state.lang === "en" ? "In danger? Call" : "في خطر؟ اتصل" })].concat(
+          el("div", { class: "drawer-help" }, [el("span", { text: isEn ? "In danger? Call" : "في خطر؟ اتصل" })].concat(
             [["997", "الإسعاف", "Ambulance"], ["999", "الدوريات الأمنية", "Police"], ["937", "مركز اتصال وزارة الصحة", "Ministry of Health"], ["1919", "العنف الأسري", "Abuse"]].map(function (c) {
-              return el("a", { href: "tel:" + c[0], target: "_top", "aria-label": (state.lang === "en" ? c[2] : c[1]) + " " + c[0] }, el("bdi", { dir: "ltr", text: c[0] }));
+              return el("a", { href: "tel:" + c[0], "aria-label": (isEn ? c[2] : c[1]) + " " + c[0] }, el("bdi", { dir: "ltr", text: c[0] }));
             }))),
-          scopeBar, log,
-          el("div", { class: "clear-chat-bar" }, [el("button", { type: "button", class: "clear-chat-btn", id: "clear-chat-btn", onClick: resetAssistantChat }, [svgIcon("trash", 15), el("span", { text: d.clearChat })])]),
-          form
+          log, form
         );
+        grow();
         try { log.scrollTop = log.scrollHeight; } catch (e) {}
       }
 
@@ -3287,6 +3685,7 @@
         else if (state.view === "sources") renderSources(main);
         else if (state.view === "faq") renderFaq(main);
         renderDrawer();
+        tickClock();
         syncHeaderHeight();
       }
 
@@ -3319,6 +3718,14 @@
       var mobileNavToggleEl = document.getElementById("mobile-nav-toggle");
       if (mobileNavToggleEl) mobileNavToggleEl.addEventListener("click", toggleMobileNav);
       document.getElementById("lang-toggle").addEventListener("click", toggleLang);
+      /* ثلاثة أحجام للخط: عادي، كبير، أكبر */
+      var fontStep = 0;
+      document.getElementById("font-toggle").addEventListener("click", function () {
+        fontStep = (fontStep + 1) % 3;
+        document.documentElement.style.fontSize = ["", "112.5%", "125%"][fontStep];
+        this.setAttribute("aria-pressed", fontStep ? "true" : "false");
+        syncHeaderHeight();
+      });
       document.getElementById("assistant-fab").addEventListener("click", function () { state.drawerOpen = !state.drawerOpen; renderDrawer(); });
       document.getElementById("back-to-top-btn").addEventListener("click", function () {
         var reduce = false;
@@ -3353,11 +3760,10 @@
       renderAll();
       var jsFallback = document.getElementById("js-fallback");
       if (jsFallback) jsFallback.remove();
-      showWelcome();
       tickClock();
       setInterval(tickClock, 1000);
     })();
   </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){var s=new URL("./",location.href).href;rs.forEach(function(r){if(r.scope===s)r.unregister()})}).catch(function(){})}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf("sanad-")===0)caches.delete(k)})}).catch(function(){})}</script>
 </body>
 </html>
